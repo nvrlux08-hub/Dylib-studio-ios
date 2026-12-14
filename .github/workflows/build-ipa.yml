@@ -1,0 +1,63 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-26
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.2.app
+
+      - name: Show build environment
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run core tests
+        run: |
+          cd DylibStudioCore
+          swift test
+
+      - name: Archive app
+        run: |
+          mkdir -p build
+          xcodebuild archive \
+            -project DylibStudio.xcodeproj \
+            -scheme DylibStudio \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/DylibStudio.xcarchive \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Package IPA
+        run: |
+          APP_PATH="$(find build/DylibStudio.xcarchive/Products/Applications -name 'DylibStudio.app' -print -quit)"
+          test -n "$APP_PATH"
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          ditto -c -k --sequesterRsrc --keepParent build/Payload build/DylibStudio-unsigned.ipa
+          ditto -c -k build build/DylibStudio-build.zip
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DylibStudio-unsigned-ipa
+          path: build/DylibStudio-unsigned.ipa
+          if-no-files-found: error

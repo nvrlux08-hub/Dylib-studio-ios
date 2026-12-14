@@ -1,0 +1,21 @@
+# Xcode / Swift
+DerivedData/
+build/
+.build/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Signing
+*.mobileprovision
+*.p12
+
+# OS
+.DS_Store
+
+# Tooling
+.swiftpm/
