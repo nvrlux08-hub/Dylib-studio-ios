@@ -81,6 +81,12 @@ xcodebuild -project DylibStudio.xcodeproj -scheme DylibStudio \
     -destination 'generic/platform=iOS' build
 ```
 
+For a hosted build, connect this repository to Codemagic and start the
+`ios-unsigned-ipa` workflow in `codemagic.yaml`. It runs on a hosted Mac and
+publishes `DylibStudio-unsigned.ipa` as a build artifact. The IPA is unsigned;
+installing it on a device requires signing with an Apple development
+certificate and provisioning profile.
+
 ## Testing
 
 The core package (models, pipeline, GitHub client, Mach-O parser, ZIP reader)

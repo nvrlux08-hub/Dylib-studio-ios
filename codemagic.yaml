@@ -1,0 +1,42 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Dylib Studio iOS (unsigned IPA)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: "26.2"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Run core tests
+        script: |
+          cd DylibStudioCore
+          swift test
+      - name: Archive iOS app
+        script: |
+          mkdir -p build
+          xcodebuild archive \
+            -project DylibStudio.xcodeproj \
+            -scheme DylibStudio \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/DylibStudio.xcarchive \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH="$(find build/DylibStudio.xcarchive/Products/Applications -name 'DylibStudio.app' -print -quit)"
+          test -n "$APP_PATH"
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          ditto -c -k --sequesterRsrc --keepParent build/Payload build/DylibStudio-unsigned.ipa
+    artifacts:
+      - build/DylibStudio-unsigned.ipa
