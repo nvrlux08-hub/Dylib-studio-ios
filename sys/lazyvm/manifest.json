@@ -1,0 +1,34 @@
+{
+  "initramfs-lazyvm": {
+    "sha256": "b9dfe05baa1ff1a91ee0b30e71ac02e8f5158a88200d43950596ab972cad1e4f",
+    "size": 9322300
+  },
+  "initramfs-lazyvm.gz": {
+    "sha256": "b9dfe05baa1ff1a91ee0b30e71ac02e8f5158a88200d43950596ab972cad1e4f",
+    "size": 9322300
+  },
+  "rootdisk.ext4": {
+    "sha256": "356bc125082467a8097f35de56621c50fd92843e270833bacbe762782c191649",
+    "size": 67108864
+  },
+  "rootdisk.ext4.gz": {
+    "sha256": "b5d645d1b8b4038e08928aeb4b606f5667a9ae13414bfce49c540889af9b8fb0",
+    "size": 66211
+  },
+  "virt-lazyvm-smp.dtb": {
+    "sha256": "043f6fa9330ae2213785caf2944759330944d4a31537cf091aee114012ac80d1",
+    "size": 1924
+  },
+  "virt-lazyvm-smp.dts": {
+    "sha256": "073b1c5a9d80a04653e0e5e0d48e2690eb34974ee9719fc238bd7d896eb53e38",
+    "size": 4649
+  },
+  "virt-lazyvm.dtb": {
+    "sha256": "6b3224bee979cc5d835ba63d31479afeffd61b79cc48eaab3d552ec33588efd9",
+    "size": 1828
+  },
+  "virt-lazyvm.dts": {
+    "sha256": "9c0ece15dca16076fbc2bd1036aeff8ce674444f934aa399ed96d09fecda8d4e",
+    "size": 4376
+  }
+}

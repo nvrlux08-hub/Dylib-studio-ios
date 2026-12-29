@@ -1,0 +1,103 @@
+// arch-alpine-debug2.dts -- decompiled from arch-alpine.dtb (dtc), bootargs replaced 2026-12-23.
+// Alpine 6.6 kernel + initramfs-alpine-arch.cpio.gz (initrd 0x49000000..0x4916bc56) route.
+// Changes vs arch-alpine.dtb: systemd.log_target=console added (was log_level=debug only,
+// default target journal-or-kmsg), systemd.show_status=0, hung_task_timeout_secs=0 systemd.default_timeout_start_sec=infinity systemd.default_timeout_stop_sec=infinity systemd.default_device_timeout_sec=infinity,
+// systemd.default_unit=multi-user.target (rootfs default is graphical.target, no DM installed).
+// Rebuild: dtc -I dts -O dtb -o arch-alpine-debug2.dtb arch-alpine-debug2.dts
+// PLUS: chosen/rng-seed (fixed 64B, DIAGNOSTICS ONLY - predictable) +
+// random.trust_bootloader=on systemd.mask=systemd-resolved.service systemd.mask=systemd-timesyncd.service systemd.mask=systemd-network-generator.service systemd.mask=systemd-udevd.service systemd.mask=systemd-udev-trigger.service systemd.mask=systemd-udev-settle.service systemd.mask=systemd-tmpfiles-setup.service systemd.mask=systemd-tmpfiles-setup-dev.service systemd.mask=systemd-sysusers.service systemd.mask=systemd-modules-load.service systemd.mask=systemd-random-seed.service systemd.mask=systemd-firstboot.service systemd.mask=systemd-logind.service systemd.mask=systemd-update-utmp.service systemd.mask=systemd-remount-fs.service systemd.mask=systemd-sysctl.service systemd.mask=systemd-journal-flush.service systemd.mask=ldconfig.service, to A/B the missing-crng-init hypothesis
+// (no crng line in any Alpine-route log, no virtio-rng/RNDR in DTB/hwcap).
+/dts-v1/;
+
+/ {
+	compatible = "lazydbt,virt";
+	model = "LazyDBT virt (EL1 system mode)";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	interrupt-parent = <0x01>;
+
+	aliases {
+		serial0 = "/pl011@9000000";
+	};
+
+	chosen {
+		bootargs = "console=ttyAMA0 loglevel=3 systemd.log_target=console systemd.log_level=err systemd.show_status=0 systemd.default_unit=multi-user.target hung_task_timeout_secs=0 systemd.default_timeout_start_sec=infinity systemd.default_timeout_stop_sec=infinity systemd.default_device_timeout_sec=infinity random.trust_bootloader=on systemd.mask=systemd-resolved.service systemd.mask=systemd-timesyncd.service systemd.mask=systemd-network-generator.service systemd.mask=systemd-udevd.service systemd.mask=systemd-udev-trigger.service systemd.mask=systemd-udev-settle.service systemd.mask=systemd-tmpfiles-setup.service systemd.mask=systemd-tmpfiles-setup-dev.service systemd.mask=systemd-sysusers.service systemd.mask=systemd-modules-load.service systemd.mask=systemd-random-seed.service systemd.mask=systemd-firstboot.service systemd.mask=systemd-logind.service systemd.mask=systemd-update-utmp.service systemd.mask=systemd-remount-fs.service systemd.mask=systemd-sysctl.service systemd.mask=systemd-journal-flush.service systemd.mask=ldconfig.service";
+		stdout-path = "serial0:115200n8";
+		rng-seed = [01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f 40];
+		linux,initrd-start = <0x49000000>;
+		linux,initrd-end = <0x4916bc56>;
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x00 0x40000000 0x00 0x10000000>;
+	};
+
+	psci {
+		compatible = "arm,psci-1.0\0arm,psci-0.2\0arm,psci";
+		method = "hvc";
+		cpu_suspend = <0xc4000001>;
+		cpu_off = <0x84000002>;
+		cpu_on = <0xc4000003>;
+		migrate = <0xc4000005>;
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a72";
+			reg = <0x00>;
+			enable-method = "psci";
+		};
+
+		cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a72";
+			reg = <0x01>;
+			enable-method = "psci";
+		};
+	};
+
+	timer {
+		compatible = "arm,armv8-timer\0arm,armv7-timer";
+		always-on;
+		interrupts = <0x01 0x0d 0x104 0x01 0x0e 0x104 0x01 0x0b 0x104 0x01 0x0a 0x104>;
+	};
+
+	interrupt-controller@8000000 {
+		compatible = "arm,cortex-a15-gic";
+		#interrupt-cells = <0x03>;
+		interrupt-controller;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		reg = <0x00 0x8000000 0x00 0x10000 0x00 0x8010000 0x00 0x10000>;
+		phandle = <0x01>;
+	};
+
+	apb-pclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00>;
+		clock-frequency = <0x16e3600>;
+		clock-output-names = "clk24mhz";
+		phandle = <0x02>;
+	};
+
+	pl011@9000000 {
+		compatible = "arm,pl011\0arm,primecell";
+		reg = <0x00 0x9000000 0x00 0x1000>;
+		interrupts = <0x00 0x01 0x04>;
+		clocks = <0x02 0x02>;
+		clock-names = "uartclk\0apb_pclk";
+	};
+
+	virtio_mmio@a000000 {
+		compatible = "virtio,mmio";
+		reg = <0x00 0xa000000 0x00 0x200>;
+		interrupts = <0x00 0x10 0x01>;
+		dma-coherent;
+	};
+};
