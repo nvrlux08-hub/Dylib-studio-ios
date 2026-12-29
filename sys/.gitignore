@@ -1,0 +1,4 @@
+# sys/ build outputs
+tests/test_machine
+tests/test_boot_harness
+boot_main
