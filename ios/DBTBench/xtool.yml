@@ -1,0 +1,4 @@
+version: 1
+bundleID: com.lazy.arm64dbt.bench
+infoPath: Info.plist
+iconPath: icon.png
