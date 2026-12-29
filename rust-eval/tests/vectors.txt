@@ -1,0 +1,975 @@
+mov_reg 0 0 aa0003e0
+add_reg 0 0 0 8b000000
+sub_reg 0 0 0 cb000000
+cmp_reg 0 0 eb00001f
+mov_reg 0 7 aa0703e0
+add_reg 0 7 7 8b0700e0
+sub_reg 0 7 0 cb0000e0
+cmp_reg 0 7 eb07001f
+mov_reg 0 14 aa0e03e0
+add_reg 0 14 14 8b0e01c0
+sub_reg 0 14 0 cb0001c0
+cmp_reg 0 14 eb0e001f
+mov_reg 0 21 aa1503e0
+add_reg 0 21 21 8b1502a0
+sub_reg 0 21 0 cb0002a0
+cmp_reg 0 21 eb15001f
+mov_reg 0 28 aa1c03e0
+add_reg 0 28 28 8b1c0380
+sub_reg 0 28 0 cb000380
+cmp_reg 0 28 eb1c001f
+mov_reg 5 0 aa0003e5
+add_reg 5 0 5 8b050005
+sub_reg 5 0 0 cb000005
+cmp_reg 5 0 eb0000bf
+mov_reg 5 7 aa0703e5
+add_reg 5 7 12 8b0c00e5
+sub_reg 5 7 3 cb0300e5
+cmp_reg 5 7 eb0700bf
+mov_reg 5 14 aa0e03e5
+add_reg 5 14 19 8b1301c5
+sub_reg 5 14 6 cb0601c5
+cmp_reg 5 14 eb0e00bf
+mov_reg 5 21 aa1503e5
+add_reg 5 21 26 8b1a02a5
+sub_reg 5 21 9 cb0902a5
+cmp_reg 5 21 eb1500bf
+mov_reg 5 28 aa1c03e5
+add_reg 5 28 1 8b010385
+sub_reg 5 28 12 cb0c0385
+cmp_reg 5 28 eb1c00bf
+mov_reg 10 0 aa0003ea
+add_reg 10 0 10 8b0a000a
+sub_reg 10 0 0 cb00000a
+cmp_reg 10 0 eb00015f
+mov_reg 10 7 aa0703ea
+add_reg 10 7 17 8b1100ea
+sub_reg 10 7 6 cb0600ea
+cmp_reg 10 7 eb07015f
+mov_reg 10 14 aa0e03ea
+add_reg 10 14 24 8b1801ca
+sub_reg 10 14 12 cb0c01ca
+cmp_reg 10 14 eb0e015f
+mov_reg 10 21 aa1503ea
+add_reg 10 21 31 8b1f02aa
+sub_reg 10 21 18 cb1202aa
+cmp_reg 10 21 eb15015f
+mov_reg 10 28 aa1c03ea
+add_reg 10 28 6 8b06038a
+sub_reg 10 28 24 cb18038a
+cmp_reg 10 28 eb1c015f
+mov_reg 15 0 aa0003ef
+add_reg 15 0 15 8b0f000f
+sub_reg 15 0 0 cb00000f
+cmp_reg 15 0 eb0001ff
+mov_reg 15 7 aa0703ef
+add_reg 15 7 22 8b1600ef
+sub_reg 15 7 9 cb0900ef
+cmp_reg 15 7 eb0701ff
+mov_reg 15 14 aa0e03ef
+add_reg 15 14 29 8b1d01cf
+sub_reg 15 14 18 cb1201cf
+cmp_reg 15 14 eb0e01ff
+mov_reg 15 21 aa1503ef
+add_reg 15 21 4 8b0402af
+sub_reg 15 21 27 cb1b02af
+cmp_reg 15 21 eb1501ff
+mov_reg 15 28 aa1c03ef
+add_reg 15 28 11 8b0b038f
+sub_reg 15 28 4 cb04038f
+cmp_reg 15 28 eb1c01ff
+mov_reg 20 0 aa0003f4
+add_reg 20 0 20 8b140014
+sub_reg 20 0 0 cb000014
+cmp_reg 20 0 eb00029f
+mov_reg 20 7 aa0703f4
+add_reg 20 7 27 8b1b00f4
+sub_reg 20 7 12 cb0c00f4
+cmp_reg 20 7 eb07029f
+mov_reg 20 14 aa0e03f4
+add_reg 20 14 2 8b0201d4
+sub_reg 20 14 24 cb1801d4
+cmp_reg 20 14 eb0e029f
+mov_reg 20 21 aa1503f4
+add_reg 20 21 9 8b0902b4
+sub_reg 20 21 4 cb0402b4
+cmp_reg 20 21 eb15029f
+mov_reg 20 28 aa1c03f4
+add_reg 20 28 16 8b100394
+sub_reg 20 28 16 cb100394
+cmp_reg 20 28 eb1c029f
+mov_reg 25 0 aa0003f9
+add_reg 25 0 25 8b190019
+sub_reg 25 0 0 cb000019
+cmp_reg 25 0 eb00033f
+mov_reg 25 7 aa0703f9
+add_reg 25 7 0 8b0000f9
+sub_reg 25 7 15 cb0f00f9
+cmp_reg 25 7 eb07033f
+mov_reg 25 14 aa0e03f9
+add_reg 25 14 7 8b0701d9
+sub_reg 25 14 30 cb1e01d9
+cmp_reg 25 14 eb0e033f
+mov_reg 25 21 aa1503f9
+add_reg 25 21 14 8b0e02b9
+sub_reg 25 21 13 cb0d02b9
+cmp_reg 25 21 eb15033f
+mov_reg 25 28 aa1c03f9
+add_reg 25 28 21 8b150399
+sub_reg 25 28 28 cb1c0399
+cmp_reg 25 28 eb1c033f
+mov_reg 30 0 aa0003fe
+add_reg 30 0 30 8b1e001e
+sub_reg 30 0 0 cb00001e
+cmp_reg 30 0 eb0003df
+mov_reg 30 7 aa0703fe
+add_reg 30 7 5 8b0500fe
+sub_reg 30 7 18 cb1200fe
+cmp_reg 30 7 eb0703df
+mov_reg 30 14 aa0e03fe
+add_reg 30 14 12 8b0c01de
+sub_reg 30 14 4 cb0401de
+cmp_reg 30 14 eb0e03df
+mov_reg 30 21 aa1503fe
+add_reg 30 21 19 8b1302be
+sub_reg 30 21 22 cb1602be
+cmp_reg 30 21 eb1503df
+mov_reg 30 28 aa1c03fe
+add_reg 30 28 26 8b1a039e
+sub_reg 30 28 8 cb08039e
+cmp_reg 30 28 eb1c03df
+add_imm 0 0 0 0 91000000
+sub_imm 0 0 0 0 d1000000
+add_imm 0 0 0 1 91400000
+sub_imm 0 0 0 1 d1400000
+add_imm 0 0 1 0 91000400
+sub_imm 0 0 1 0 d1000400
+add_imm 0 0 1 1 91400400
+sub_imm 0 0 1 1 d1400400
+add_imm 0 0 17 0 91004400
+sub_imm 0 0 17 0 d1004400
+add_imm 0 0 17 1 91404400
+sub_imm 0 0 17 1 d1404400
+add_imm 0 0 255 0 9103fc00
+sub_imm 0 0 255 0 d103fc00
+add_imm 0 0 255 1 9143fc00
+sub_imm 0 0 255 1 d143fc00
+add_imm 0 0 4095 0 913ffc00
+sub_imm 0 0 4095 0 d13ffc00
+add_imm 0 0 4095 1 917ffc00
+sub_imm 0 0 4095 1 d17ffc00
+add_imm 0 11 0 0 91000160
+sub_imm 0 11 0 0 d1000160
+add_imm 0 11 0 1 91400160
+sub_imm 0 11 0 1 d1400160
+add_imm 0 11 1 0 91000560
+sub_imm 0 11 1 0 d1000560
+add_imm 0 11 1 1 91400560
+sub_imm 0 11 1 1 d1400560
+add_imm 0 11 17 0 91004560
+sub_imm 0 11 17 0 d1004560
+add_imm 0 11 17 1 91404560
+sub_imm 0 11 17 1 d1404560
+add_imm 0 11 255 0 9103fd60
+sub_imm 0 11 255 0 d103fd60
+add_imm 0 11 255 1 9143fd60
+sub_imm 0 11 255 1 d143fd60
+add_imm 0 11 4095 0 913ffd60
+sub_imm 0 11 4095 0 d13ffd60
+add_imm 0 11 4095 1 917ffd60
+sub_imm 0 11 4095 1 d17ffd60
+add_imm 0 22 0 0 910002c0
+sub_imm 0 22 0 0 d10002c0
+add_imm 0 22 0 1 914002c0
+sub_imm 0 22 0 1 d14002c0
+add_imm 0 22 1 0 910006c0
+sub_imm 0 22 1 0 d10006c0
+add_imm 0 22 1 1 914006c0
+sub_imm 0 22 1 1 d14006c0
+add_imm 0 22 17 0 910046c0
+sub_imm 0 22 17 0 d10046c0
+add_imm 0 22 17 1 914046c0
+sub_imm 0 22 17 1 d14046c0
+add_imm 0 22 255 0 9103fec0
+sub_imm 0 22 255 0 d103fec0
+add_imm 0 22 255 1 9143fec0
+sub_imm 0 22 255 1 d143fec0
+add_imm 0 22 4095 0 913ffec0
+sub_imm 0 22 4095 0 d13ffec0
+add_imm 0 22 4095 1 917ffec0
+sub_imm 0 22 4095 1 d17ffec0
+add_imm 9 0 0 0 91000009
+sub_imm 9 0 0 0 d1000009
+add_imm 9 0 0 1 91400009
+sub_imm 9 0 0 1 d1400009
+add_imm 9 0 1 0 91000409
+sub_imm 9 0 1 0 d1000409
+add_imm 9 0 1 1 91400409
+sub_imm 9 0 1 1 d1400409
+add_imm 9 0 17 0 91004409
+sub_imm 9 0 17 0 d1004409
+add_imm 9 0 17 1 91404409
+sub_imm 9 0 17 1 d1404409
+add_imm 9 0 255 0 9103fc09
+sub_imm 9 0 255 0 d103fc09
+add_imm 9 0 255 1 9143fc09
+sub_imm 9 0 255 1 d143fc09
+add_imm 9 0 4095 0 913ffc09
+sub_imm 9 0 4095 0 d13ffc09
+add_imm 9 0 4095 1 917ffc09
+sub_imm 9 0 4095 1 d17ffc09
+add_imm 9 11 0 0 91000169
+sub_imm 9 11 0 0 d1000169
+add_imm 9 11 0 1 91400169
+sub_imm 9 11 0 1 d1400169
+add_imm 9 11 1 0 91000569
+sub_imm 9 11 1 0 d1000569
+add_imm 9 11 1 1 91400569
+sub_imm 9 11 1 1 d1400569
+add_imm 9 11 17 0 91004569
+sub_imm 9 11 17 0 d1004569
+add_imm 9 11 17 1 91404569
+sub_imm 9 11 17 1 d1404569
+add_imm 9 11 255 0 9103fd69
+sub_imm 9 11 255 0 d103fd69
+add_imm 9 11 255 1 9143fd69
+sub_imm 9 11 255 1 d143fd69
+add_imm 9 11 4095 0 913ffd69
+sub_imm 9 11 4095 0 d13ffd69
+add_imm 9 11 4095 1 917ffd69
+sub_imm 9 11 4095 1 d17ffd69
+add_imm 9 22 0 0 910002c9
+sub_imm 9 22 0 0 d10002c9
+add_imm 9 22 0 1 914002c9
+sub_imm 9 22 0 1 d14002c9
+add_imm 9 22 1 0 910006c9
+sub_imm 9 22 1 0 d10006c9
+add_imm 9 22 1 1 914006c9
+sub_imm 9 22 1 1 d14006c9
+add_imm 9 22 17 0 910046c9
+sub_imm 9 22 17 0 d10046c9
+add_imm 9 22 17 1 914046c9
+sub_imm 9 22 17 1 d14046c9
+add_imm 9 22 255 0 9103fec9
+sub_imm 9 22 255 0 d103fec9
+add_imm 9 22 255 1 9143fec9
+sub_imm 9 22 255 1 d143fec9
+add_imm 9 22 4095 0 913ffec9
+sub_imm 9 22 4095 0 d13ffec9
+add_imm 9 22 4095 1 917ffec9
+sub_imm 9 22 4095 1 d17ffec9
+add_imm 18 0 0 0 91000012
+sub_imm 18 0 0 0 d1000012
+add_imm 18 0 0 1 91400012
+sub_imm 18 0 0 1 d1400012
+add_imm 18 0 1 0 91000412
+sub_imm 18 0 1 0 d1000412
+add_imm 18 0 1 1 91400412
+sub_imm 18 0 1 1 d1400412
+add_imm 18 0 17 0 91004412
+sub_imm 18 0 17 0 d1004412
+add_imm 18 0 17 1 91404412
+sub_imm 18 0 17 1 d1404412
+add_imm 18 0 255 0 9103fc12
+sub_imm 18 0 255 0 d103fc12
+add_imm 18 0 255 1 9143fc12
+sub_imm 18 0 255 1 d143fc12
+add_imm 18 0 4095 0 913ffc12
+sub_imm 18 0 4095 0 d13ffc12
+add_imm 18 0 4095 1 917ffc12
+sub_imm 18 0 4095 1 d17ffc12
+add_imm 18 11 0 0 91000172
+sub_imm 18 11 0 0 d1000172
+add_imm 18 11 0 1 91400172
+sub_imm 18 11 0 1 d1400172
+add_imm 18 11 1 0 91000572
+sub_imm 18 11 1 0 d1000572
+add_imm 18 11 1 1 91400572
+sub_imm 18 11 1 1 d1400572
+add_imm 18 11 17 0 91004572
+sub_imm 18 11 17 0 d1004572
+add_imm 18 11 17 1 91404572
+sub_imm 18 11 17 1 d1404572
+add_imm 18 11 255 0 9103fd72
+sub_imm 18 11 255 0 d103fd72
+add_imm 18 11 255 1 9143fd72
+sub_imm 18 11 255 1 d143fd72
+add_imm 18 11 4095 0 913ffd72
+sub_imm 18 11 4095 0 d13ffd72
+add_imm 18 11 4095 1 917ffd72
+sub_imm 18 11 4095 1 d17ffd72
+add_imm 18 22 0 0 910002d2
+sub_imm 18 22 0 0 d10002d2
+add_imm 18 22 0 1 914002d2
+sub_imm 18 22 0 1 d14002d2
+add_imm 18 22 1 0 910006d2
+sub_imm 18 22 1 0 d10006d2
+add_imm 18 22 1 1 914006d2
+sub_imm 18 22 1 1 d14006d2
+add_imm 18 22 17 0 910046d2
+sub_imm 18 22 17 0 d10046d2
+add_imm 18 22 17 1 914046d2
+sub_imm 18 22 17 1 d14046d2
+add_imm 18 22 255 0 9103fed2
+sub_imm 18 22 255 0 d103fed2
+add_imm 18 22 255 1 9143fed2
+sub_imm 18 22 255 1 d143fed2
+add_imm 18 22 4095 0 913ffed2
+sub_imm 18 22 4095 0 d13ffed2
+add_imm 18 22 4095 1 917ffed2
+sub_imm 18 22 4095 1 d17ffed2
+add_imm 27 0 0 0 9100001b
+sub_imm 27 0 0 0 d100001b
+add_imm 27 0 0 1 9140001b
+sub_imm 27 0 0 1 d140001b
+add_imm 27 0 1 0 9100041b
+sub_imm 27 0 1 0 d100041b
+add_imm 27 0 1 1 9140041b
+sub_imm 27 0 1 1 d140041b
+add_imm 27 0 17 0 9100441b
+sub_imm 27 0 17 0 d100441b
+add_imm 27 0 17 1 9140441b
+sub_imm 27 0 17 1 d140441b
+add_imm 27 0 255 0 9103fc1b
+sub_imm 27 0 255 0 d103fc1b
+add_imm 27 0 255 1 9143fc1b
+sub_imm 27 0 255 1 d143fc1b
+add_imm 27 0 4095 0 913ffc1b
+sub_imm 27 0 4095 0 d13ffc1b
+add_imm 27 0 4095 1 917ffc1b
+sub_imm 27 0 4095 1 d17ffc1b
+add_imm 27 11 0 0 9100017b
+sub_imm 27 11 0 0 d100017b
+add_imm 27 11 0 1 9140017b
+sub_imm 27 11 0 1 d140017b
+add_imm 27 11 1 0 9100057b
+sub_imm 27 11 1 0 d100057b
+add_imm 27 11 1 1 9140057b
+sub_imm 27 11 1 1 d140057b
+add_imm 27 11 17 0 9100457b
+sub_imm 27 11 17 0 d100457b
+add_imm 27 11 17 1 9140457b
+sub_imm 27 11 17 1 d140457b
+add_imm 27 11 255 0 9103fd7b
+sub_imm 27 11 255 0 d103fd7b
+add_imm 27 11 255 1 9143fd7b
+sub_imm 27 11 255 1 d143fd7b
+add_imm 27 11 4095 0 913ffd7b
+sub_imm 27 11 4095 0 d13ffd7b
+add_imm 27 11 4095 1 917ffd7b
+sub_imm 27 11 4095 1 d17ffd7b
+add_imm 27 22 0 0 910002db
+sub_imm 27 22 0 0 d10002db
+add_imm 27 22 0 1 914002db
+sub_imm 27 22 0 1 d14002db
+add_imm 27 22 1 0 910006db
+sub_imm 27 22 1 0 d10006db
+add_imm 27 22 1 1 914006db
+sub_imm 27 22 1 1 d14006db
+add_imm 27 22 17 0 910046db
+sub_imm 27 22 17 0 d10046db
+add_imm 27 22 17 1 914046db
+sub_imm 27 22 17 1 d14046db
+add_imm 27 22 255 0 9103fedb
+sub_imm 27 22 255 0 d103fedb
+add_imm 27 22 255 1 9143fedb
+sub_imm 27 22 255 1 d143fedb
+add_imm 27 22 4095 0 913ffedb
+sub_imm 27 22 4095 0 d13ffedb
+add_imm 27 22 4095 1 917ffedb
+sub_imm 27 22 4095 1 d17ffedb
+ldr_x 0 19 0 f9400260
+str_x 0 19 0 f9000260
+ldr_q 0 19 0 3dc00260
+str_q 0 19 0 3d800260
+ldr_x 0 19 8 f9400660
+str_x 0 19 8 f9000660
+ldr_q 0 19 0 3dc00260
+str_q 0 19 0 3d800260
+ldr_x 0 19 16 f9400a60
+str_x 0 19 16 f9000a60
+ldr_q 0 19 16 3dc00660
+str_q 0 19 16 3d800660
+ldr_x 0 19 248 f9407e60
+str_x 0 19 248 f9007e60
+ldr_q 0 19 240 3dc03e60
+str_q 0 19 240 3d803e60
+ldr_x 0 19 4096 f9480260
+str_x 0 19 4096 f9080260
+ldr_q 0 19 4096 3dc40260
+str_q 0 19 4096 3d840260
+ldr_x 0 19 32760 f97ffe60
+str_x 0 19 32760 f93ffe60
+ldr_q 0 19 32752 3ddffe60
+str_q 0 19 32752 3d9ffe60
+ldr_x 6 19 0 f9400266
+str_x 6 19 0 f9000266
+ldr_q 6 19 0 3dc00266
+str_q 6 19 0 3d800266
+ldr_x 6 19 8 f9400666
+str_x 6 19 8 f9000666
+ldr_q 6 19 0 3dc00266
+str_q 6 19 0 3d800266
+ldr_x 6 19 16 f9400a66
+str_x 6 19 16 f9000a66
+ldr_q 6 19 16 3dc00666
+str_q 6 19 16 3d800666
+ldr_x 6 19 248 f9407e66
+str_x 6 19 248 f9007e66
+ldr_q 6 19 240 3dc03e66
+str_q 6 19 240 3d803e66
+ldr_x 6 19 4096 f9480266
+str_x 6 19 4096 f9080266
+ldr_q 6 19 4096 3dc40266
+str_q 6 19 4096 3d840266
+ldr_x 6 19 32760 f97ffe66
+str_x 6 19 32760 f93ffe66
+ldr_q 6 19 32752 3ddffe66
+str_q 6 19 32752 3d9ffe66
+ldr_x 12 19 0 f940026c
+str_x 12 19 0 f900026c
+ldr_q 12 19 0 3dc0026c
+str_q 12 19 0 3d80026c
+ldr_x 12 19 8 f940066c
+str_x 12 19 8 f900066c
+ldr_q 12 19 0 3dc0026c
+str_q 12 19 0 3d80026c
+ldr_x 12 19 16 f9400a6c
+str_x 12 19 16 f9000a6c
+ldr_q 12 19 16 3dc0066c
+str_q 12 19 16 3d80066c
+ldr_x 12 19 248 f9407e6c
+str_x 12 19 248 f9007e6c
+ldr_q 12 19 240 3dc03e6c
+str_q 12 19 240 3d803e6c
+ldr_x 12 19 4096 f948026c
+str_x 12 19 4096 f908026c
+ldr_q 12 19 4096 3dc4026c
+str_q 12 19 4096 3d84026c
+ldr_x 12 19 32760 f97ffe6c
+str_x 12 19 32760 f93ffe6c
+ldr_q 12 19 32752 3ddffe6c
+str_q 12 19 32752 3d9ffe6c
+ldr_x 18 19 0 f9400272
+str_x 18 19 0 f9000272
+ldr_q 18 19 0 3dc00272
+str_q 18 19 0 3d800272
+ldr_x 18 19 8 f9400672
+str_x 18 19 8 f9000672
+ldr_q 18 19 0 3dc00272
+str_q 18 19 0 3d800272
+ldr_x 18 19 16 f9400a72
+str_x 18 19 16 f9000a72
+ldr_q 18 19 16 3dc00672
+str_q 18 19 16 3d800672
+ldr_x 18 19 248 f9407e72
+str_x 18 19 248 f9007e72
+ldr_q 18 19 240 3dc03e72
+str_q 18 19 240 3d803e72
+ldr_x 18 19 4096 f9480272
+str_x 18 19 4096 f9080272
+ldr_q 18 19 4096 3dc40272
+str_q 18 19 4096 3d840272
+ldr_x 18 19 32760 f97ffe72
+str_x 18 19 32760 f93ffe72
+ldr_q 18 19 32752 3ddffe72
+str_q 18 19 32752 3d9ffe72
+ldr_x 24 19 0 f9400278
+str_x 24 19 0 f9000278
+ldr_q 24 19 0 3dc00278
+str_q 24 19 0 3d800278
+ldr_x 24 19 8 f9400678
+str_x 24 19 8 f9000678
+ldr_q 24 19 0 3dc00278
+str_q 24 19 0 3d800278
+ldr_x 24 19 16 f9400a78
+str_x 24 19 16 f9000a78
+ldr_q 24 19 16 3dc00678
+str_q 24 19 16 3d800678
+ldr_x 24 19 248 f9407e78
+str_x 24 19 248 f9007e78
+ldr_q 24 19 240 3dc03e78
+str_q 24 19 240 3d803e78
+ldr_x 24 19 4096 f9480278
+str_x 24 19 4096 f9080278
+ldr_q 24 19 4096 3dc40278
+str_q 24 19 4096 3d840278
+ldr_x 24 19 32760 f97ffe78
+str_x 24 19 32760 f93ffe78
+ldr_q 24 19 32752 3ddffe78
+str_q 24 19 32752 3d9ffe78
+ldr_x 30 19 0 f940027e
+str_x 30 19 0 f900027e
+ldr_q 30 19 0 3dc0027e
+str_q 30 19 0 3d80027e
+ldr_x 30 19 8 f940067e
+str_x 30 19 8 f900067e
+ldr_q 30 19 0 3dc0027e
+str_q 30 19 0 3d80027e
+ldr_x 30 19 16 f9400a7e
+str_x 30 19 16 f9000a7e
+ldr_q 30 19 16 3dc0067e
+str_q 30 19 16 3d80067e
+ldr_x 30 19 248 f9407e7e
+str_x 30 19 248 f9007e7e
+ldr_q 30 19 240 3dc03e7e
+str_q 30 19 240 3d803e7e
+ldr_x 30 19 4096 f948027e
+str_x 30 19 4096 f908027e
+ldr_q 30 19 4096 3dc4027e
+str_q 30 19 4096 3d84027e
+ldr_x 30 19 32760 f97ffe7e
+str_x 30 19 32760 f93ffe7e
+ldr_q 30 19 32752 3ddffe7e
+str_q 30 19 32752 3d9ffe7e
+ldur_x 0 20 -256 f8500280
+stur_x 0 20 -256 f8100280
+ldur_x 0 20 -8 f85f8280
+stur_x 0 20 -8 f81f8280
+ldur_x 0 20 0 f8400280
+stur_x 0 20 0 f8000280
+ldur_x 0 20 8 f8408280
+stur_x 0 20 8 f8008280
+ldur_x 0 20 255 f84ff280
+stur_x 0 20 255 f80ff280
+ldur_x 13 20 -256 f850028d
+stur_x 13 20 -256 f810028d
+ldur_x 13 20 -8 f85f828d
+stur_x 13 20 -8 f81f828d
+ldur_x 13 20 0 f840028d
+stur_x 13 20 0 f800028d
+ldur_x 13 20 8 f840828d
+stur_x 13 20 8 f800828d
+ldur_x 13 20 255 f84ff28d
+stur_x 13 20 255 f80ff28d
+ldur_x 26 20 -256 f850029a
+stur_x 26 20 -256 f810029a
+ldur_x 26 20 -8 f85f829a
+stur_x 26 20 -8 f81f829a
+ldur_x 26 20 0 f840029a
+stur_x 26 20 0 f800029a
+ldur_x 26 20 8 f840829a
+stur_x 26 20 8 f800829a
+ldur_x 26 20 255 f84ff29a
+stur_x 26 20 255 f80ff29a
+ldp_x 0 1 31 -512 a96007e0
+ldp_x 0 1 31 -16 a97f07e0
+ldp_x 0 1 31 0 a94007e0
+ldp_x 0 1 31 16 a94107e0
+ldp_x 0 1 31 504 a95f87e0
+ldp_x 10 11 31 -512 a9602fea
+ldp_x 10 11 31 -16 a97f2fea
+ldp_x 10 11 31 0 a9402fea
+ldp_x 10 11 31 16 a9412fea
+ldp_x 10 11 31 504 a95fafea
+ldp_x 20 21 31 -512 a96057f4
+ldp_x 20 21 31 -16 a97f57f4
+ldp_x 20 21 31 0 a94057f4
+ldp_x 20 21 31 16 a94157f4
+ldp_x 20 21 31 504 a95fd7f4
+b -100000 17fe7960
+bcond 0 -100000 54cf2c00
+bcond 3 -100000 54cf2c03
+bcond 6 -100000 54cf2c06
+bcond 9 -100000 54cf2c09
+bcond 12 -100000 54cf2c0c
+bcond 15 -100000 54cf2c0f
+cbz 0 0 0 -100000 34cf2c00
+cbz 0 0 1 -100000 b4cf2c00
+cbz 0 1 0 -100000 35cf2c00
+cbz 0 1 1 -100000 b5cf2c00
+cbz 15 0 0 -100000 34cf2c0f
+cbz 15 0 1 -100000 b4cf2c0f
+cbz 15 1 0 -100000 35cf2c0f
+cbz 15 1 1 -100000 b5cf2c0f
+cbz 30 0 0 -100000 34cf2c1e
+cbz 30 0 1 -100000 b4cf2c1e
+cbz 30 1 0 -100000 35cf2c1e
+cbz 30 1 1 -100000 b5cf2c1e
+tbz 9 0 0 -100000 36072c09
+tbz 9 0 1 -100000 37072c09
+tbz 9 5 0 -100000 362f2c09
+tbz 9 5 1 -100000 372f2c09
+tbz 9 31 0 -100000 36ff2c09
+tbz 9 31 1 -100000 37ff2c09
+tbz 9 32 0 -100000 b6072c09
+tbz 9 32 1 -100000 b7072c09
+tbz 9 63 0 -100000 b6ff2c09
+tbz 9 63 1 -100000 b7ff2c09
+b -2 17fffffe
+bcond 0 -2 54ffffc0
+bcond 3 -2 54ffffc3
+bcond 6 -2 54ffffc6
+bcond 9 -2 54ffffc9
+bcond 12 -2 54ffffcc
+bcond 15 -2 54ffffcf
+cbz 0 0 0 -2 34ffffc0
+cbz 0 0 1 -2 b4ffffc0
+cbz 0 1 0 -2 35ffffc0
+cbz 0 1 1 -2 b5ffffc0
+cbz 15 0 0 -2 34ffffcf
+cbz 15 0 1 -2 b4ffffcf
+cbz 15 1 0 -2 35ffffcf
+cbz 15 1 1 -2 b5ffffcf
+cbz 30 0 0 -2 34ffffde
+cbz 30 0 1 -2 b4ffffde
+cbz 30 1 0 -2 35ffffde
+cbz 30 1 1 -2 b5ffffde
+tbz 9 0 0 -2 3607ffc9
+tbz 9 0 1 -2 3707ffc9
+tbz 9 5 0 -2 362fffc9
+tbz 9 5 1 -2 372fffc9
+tbz 9 31 0 -2 36ffffc9
+tbz 9 31 1 -2 37ffffc9
+tbz 9 32 0 -2 b607ffc9
+tbz 9 32 1 -2 b707ffc9
+tbz 9 63 0 -2 b6ffffc9
+tbz 9 63 1 -2 b7ffffc9
+b -1 17ffffff
+bcond 0 -1 54ffffe0
+bcond 3 -1 54ffffe3
+bcond 6 -1 54ffffe6
+bcond 9 -1 54ffffe9
+bcond 12 -1 54ffffec
+bcond 15 -1 54ffffef
+cbz 0 0 0 -1 34ffffe0
+cbz 0 0 1 -1 b4ffffe0
+cbz 0 1 0 -1 35ffffe0
+cbz 0 1 1 -1 b5ffffe0
+cbz 15 0 0 -1 34ffffef
+cbz 15 0 1 -1 b4ffffef
+cbz 15 1 0 -1 35ffffef
+cbz 15 1 1 -1 b5ffffef
+cbz 30 0 0 -1 34fffffe
+cbz 30 0 1 -1 b4fffffe
+cbz 30 1 0 -1 35fffffe
+cbz 30 1 1 -1 b5fffffe
+tbz 9 0 0 -1 3607ffe9
+tbz 9 0 1 -1 3707ffe9
+tbz 9 5 0 -1 362fffe9
+tbz 9 5 1 -1 372fffe9
+tbz 9 31 0 -1 36ffffe9
+tbz 9 31 1 -1 37ffffe9
+tbz 9 32 0 -1 b607ffe9
+tbz 9 32 1 -1 b707ffe9
+tbz 9 63 0 -1 b6ffffe9
+tbz 9 63 1 -1 b7ffffe9
+b 0 14000000
+bcond 0 0 54000000
+bcond 3 0 54000003
+bcond 6 0 54000006
+bcond 9 0 54000009
+bcond 12 0 5400000c
+bcond 15 0 5400000f
+cbz 0 0 0 0 34000000
+cbz 0 0 1 0 b4000000
+cbz 0 1 0 0 35000000
+cbz 0 1 1 0 b5000000
+cbz 15 0 0 0 3400000f
+cbz 15 0 1 0 b400000f
+cbz 15 1 0 0 3500000f
+cbz 15 1 1 0 b500000f
+cbz 30 0 0 0 3400001e
+cbz 30 0 1 0 b400001e
+cbz 30 1 0 0 3500001e
+cbz 30 1 1 0 b500001e
+tbz 9 0 0 0 36000009
+tbz 9 0 1 0 37000009
+tbz 9 5 0 0 36280009
+tbz 9 5 1 0 37280009
+tbz 9 31 0 0 36f80009
+tbz 9 31 1 0 37f80009
+tbz 9 32 0 0 b6000009
+tbz 9 32 1 0 b7000009
+tbz 9 63 0 0 b6f80009
+tbz 9 63 1 0 b7f80009
+b 1 14000001
+bcond 0 1 54000020
+bcond 3 1 54000023
+bcond 6 1 54000026
+bcond 9 1 54000029
+bcond 12 1 5400002c
+bcond 15 1 5400002f
+cbz 0 0 0 1 34000020
+cbz 0 0 1 1 b4000020
+cbz 0 1 0 1 35000020
+cbz 0 1 1 1 b5000020
+cbz 15 0 0 1 3400002f
+cbz 15 0 1 1 b400002f
+cbz 15 1 0 1 3500002f
+cbz 15 1 1 1 b500002f
+cbz 30 0 0 1 3400003e
+cbz 30 0 1 1 b400003e
+cbz 30 1 0 1 3500003e
+cbz 30 1 1 1 b500003e
+tbz 9 0 0 1 36000029
+tbz 9 0 1 1 37000029
+tbz 9 5 0 1 36280029
+tbz 9 5 1 1 37280029
+tbz 9 31 0 1 36f80029
+tbz 9 31 1 1 37f80029
+tbz 9 32 0 1 b6000029
+tbz 9 32 1 1 b7000029
+tbz 9 63 0 1 b6f80029
+tbz 9 63 1 1 b7f80029
+b 2 14000002
+bcond 0 2 54000040
+bcond 3 2 54000043
+bcond 6 2 54000046
+bcond 9 2 54000049
+bcond 12 2 5400004c
+bcond 15 2 5400004f
+cbz 0 0 0 2 34000040
+cbz 0 0 1 2 b4000040
+cbz 0 1 0 2 35000040
+cbz 0 1 1 2 b5000040
+cbz 15 0 0 2 3400004f
+cbz 15 0 1 2 b400004f
+cbz 15 1 0 2 3500004f
+cbz 15 1 1 2 b500004f
+cbz 30 0 0 2 3400005e
+cbz 30 0 1 2 b400005e
+cbz 30 1 0 2 3500005e
+cbz 30 1 1 2 b500005e
+tbz 9 0 0 2 36000049
+tbz 9 0 1 2 37000049
+tbz 9 5 0 2 36280049
+tbz 9 5 1 2 37280049
+tbz 9 31 0 2 36f80049
+tbz 9 31 1 2 37f80049
+tbz 9 32 0 2 b6000049
+tbz 9 32 1 2 b7000049
+tbz 9 63 0 2 b6f80049
+tbz 9 63 1 2 b7f80049
+b 100000 140186a0
+bcond 0 100000 5430d400
+bcond 3 100000 5430d403
+bcond 6 100000 5430d406
+bcond 9 100000 5430d409
+bcond 12 100000 5430d40c
+bcond 15 100000 5430d40f
+cbz 0 0 0 100000 3430d400
+cbz 0 0 1 100000 b430d400
+cbz 0 1 0 100000 3530d400
+cbz 0 1 1 100000 b530d400
+cbz 15 0 0 100000 3430d40f
+cbz 15 0 1 100000 b430d40f
+cbz 15 1 0 100000 3530d40f
+cbz 15 1 1 100000 b530d40f
+cbz 30 0 0 100000 3430d41e
+cbz 30 0 1 100000 b430d41e
+cbz 30 1 0 100000 3530d41e
+cbz 30 1 1 100000 b530d41e
+tbz 9 0 0 100000 3600d409
+tbz 9 0 1 100000 3700d409
+tbz 9 5 0 100000 3628d409
+tbz 9 5 1 100000 3728d409
+tbz 9 31 0 100000 36f8d409
+tbz 9 31 1 100000 37f8d409
+tbz 9 32 0 100000 b600d409
+tbz 9 32 1 100000 b700d409
+tbz 9 63 0 100000 b6f8d409
+tbz 9 63 1 100000 b7f8d409
+b 33554431 15ffffff
+bcond 0 33554431 54ffffe0
+bcond 3 33554431 54ffffe3
+bcond 6 33554431 54ffffe6
+bcond 9 33554431 54ffffe9
+bcond 12 33554431 54ffffec
+bcond 15 33554431 54ffffef
+cbz 0 0 0 33554431 34ffffe0
+cbz 0 0 1 33554431 b4ffffe0
+cbz 0 1 0 33554431 35ffffe0
+cbz 0 1 1 33554431 b5ffffe0
+cbz 15 0 0 33554431 34ffffef
+cbz 15 0 1 33554431 b4ffffef
+cbz 15 1 0 33554431 35ffffef
+cbz 15 1 1 33554431 b5ffffef
+cbz 30 0 0 33554431 34fffffe
+cbz 30 0 1 33554431 b4fffffe
+cbz 30 1 0 33554431 35fffffe
+cbz 30 1 1 33554431 b5fffffe
+tbz 9 0 0 33554431 3607ffe9
+tbz 9 0 1 33554431 3707ffe9
+tbz 9 5 0 33554431 362fffe9
+tbz 9 5 1 33554431 372fffe9
+tbz 9 31 0 33554431 36ffffe9
+tbz 9 31 1 33554431 37ffffe9
+tbz 9 32 0 33554431 b607ffe9
+tbz 9 32 1 33554431 b707ffe9
+tbz 9 63 0 33554431 b6ffffe9
+tbz 9 63 1 33554431 b7ffffe9
+b -33554432 16000000
+bcond 0 -33554432 54000000
+bcond 3 -33554432 54000003
+bcond 6 -33554432 54000006
+bcond 9 -33554432 54000009
+bcond 12 -33554432 5400000c
+bcond 15 -33554432 5400000f
+cbz 0 0 0 -33554432 34000000
+cbz 0 0 1 -33554432 b4000000
+cbz 0 1 0 -33554432 35000000
+cbz 0 1 1 -33554432 b5000000
+cbz 15 0 0 -33554432 3400000f
+cbz 15 0 1 -33554432 b400000f
+cbz 15 1 0 -33554432 3500000f
+cbz 15 1 1 -33554432 b500000f
+cbz 30 0 0 -33554432 3400001e
+cbz 30 0 1 -33554432 b400001e
+cbz 30 1 0 -33554432 3500001e
+cbz 30 1 1 -33554432 b500001e
+tbz 9 0 0 -33554432 36000009
+tbz 9 0 1 -33554432 37000009
+tbz 9 5 0 -33554432 36280009
+tbz 9 5 1 -33554432 37280009
+tbz 9 31 0 -33554432 36f80009
+tbz 9 31 1 -33554432 37f80009
+tbz 9 32 0 -33554432 b6000009
+tbz 9 32 1 -33554432 b7000009
+tbz 9 63 0 -33554432 b6f80009
+tbz 9 63 1 -33554432 b7f80009
+mrs_nzcv 0 d53b4200
+msr_nzcv 0 d51b4200
+pin_host 0 23
+mrs_nzcv 1 d53b4201
+msr_nzcv 1 d51b4201
+pin_host 1 24
+mrs_nzcv 2 d53b4202
+msr_nzcv 2 d51b4202
+pin_host 2 25
+mrs_nzcv 3 d53b4203
+msr_nzcv 3 d51b4203
+pin_host 3 26
+mrs_nzcv 4 d53b4204
+msr_nzcv 4 d51b4204
+pin_host 4 27
+mrs_nzcv 5 d53b4205
+msr_nzcv 5 d51b4205
+pin_host 5 28
+mrs_nzcv 6 d53b4206
+msr_nzcv 6 d51b4206
+pin_host 6 0
+mrs_nzcv 7 d53b4207
+msr_nzcv 7 d51b4207
+pin_host 7 1
+mrs_nzcv 8 d53b4208
+msr_nzcv 8 d51b4208
+pin_host 8 2
+mrs_nzcv 9 d53b4209
+msr_nzcv 9 d51b4209
+pin_host 9 3
+mrs_nzcv 10 d53b420a
+msr_nzcv 10 d51b420a
+pin_host 10 4
+mrs_nzcv 11 d53b420b
+msr_nzcv 11 d51b420b
+pin_host 11 5
+mrs_nzcv 12 d53b420c
+msr_nzcv 12 d51b420c
+pin_host 12 6
+mrs_nzcv 13 d53b420d
+msr_nzcv 13 d51b420d
+pin_host 13 7
+mrs_nzcv 14 d53b420e
+msr_nzcv 14 d51b420e
+pin_host 14 -1
+mrs_nzcv 15 d53b420f
+msr_nzcv 15 d51b420f
+pin_host 15 -1
+mrs_nzcv 16 d53b4210
+msr_nzcv 16 d51b4210
+pin_host 16 -1
+mrs_nzcv 17 d53b4211
+msr_nzcv 17 d51b4211
+pin_host 17 -1
+mrs_nzcv 18 d53b4212
+msr_nzcv 18 d51b4212
+pin_host 18 -1
+mrs_nzcv 19 d53b4213
+msr_nzcv 19 d51b4213
+pin_host 19 -1
+mrs_nzcv 20 d53b4214
+msr_nzcv 20 d51b4214
+pin_host 20 -1
+mrs_nzcv 21 d53b4215
+msr_nzcv 21 d51b4215
+pin_host 21 -1
+mrs_nzcv 22 d53b4216
+msr_nzcv 22 d51b4216
+pin_host 22 -1
+mrs_nzcv 23 d53b4217
+msr_nzcv 23 d51b4217
+pin_host 23 -1
+mrs_nzcv 24 d53b4218
+msr_nzcv 24 d51b4218
+pin_host 24 -1
+mrs_nzcv 25 d53b4219
+msr_nzcv 25 d51b4219
+pin_host 25 -1
+mrs_nzcv 26 d53b421a
+msr_nzcv 26 d51b421a
+pin_host 26 -1
+mrs_nzcv 27 d53b421b
+msr_nzcv 27 d51b421b
+pin_host 27 -1
+mrs_nzcv 28 d53b421c
+msr_nzcv 28 d51b421c
+pin_host 28 -1
+mrs_nzcv 29 d53b421d
+msr_nzcv 29 d51b421d
+pin_host 29 29
+mrs_nzcv 30 d53b421e
+msr_nzcv 30 d51b421e
+pin_host 30 30
+mrs_nzcv 31 d53b421f
+msr_nzcv 31 d51b421f
+pin_host 31 -1
+pin_host -1 -1
+pin_host 31 -1
+mov_imm64 0 0 d2800000
+mov_imm64 17 0 d2800011
+mov_imm64 0 1 d2800020
+mov_imm64 17 1 d2800031
+mov_imm64 0 65535 d29fffe0
+mov_imm64 17 65535 d29ffff1
+mov_imm64 0 65536 d2a00020
+mov_imm64 17 65536 d2a00031
+mov_imm64 0 1311768467463790320 d29bde00 f2b35780 f2cacf00 f2e24680
+mov_imm64 17 1311768467463790320 d29bde11 f2b35791 f2cacf11 f2e24691
+mov_imm64 0 18446744073709551615
+mov_imm64 17 18446744073709551615
+mov_imm64 0 18446462603027742720 d2bfffe0 f2ffffe0
+mov_imm64 17 18446462603027742720 d2bffff1 f2fffff1
+mov_imm64 0 281470681808895 d29fffe0 f2dfffe0
+mov_imm64 17 281470681808895 d29ffff1 f2dffff1
+mov_imm64 0 9223372036854775808 d2f00000
+mov_imm64 17 9223372036854775808 d2f00011
+mov_imm64 0 3735928559 d297dde0 f2bbd5a0
+mov_imm64 17 3735928559 d297ddf1 f2bbd5b1
+mov_imm64 0 4668260352 d2a2c800 f2c00020
+mov_imm64 17 4668260352 d2a2c811 f2c00031
+add_imm64 9 20 0 aa1403e9
+add_imm64 9 20 1 91000689
+add_imm64 9 20 -1 d1000689
+add_imm64 9 20 4095 913ffe89
+add_imm64 9 20 -4095 d13ffe89
+add_imm64 9 20 4096 91400689
+add_imm64 9 20 -4096 d1400689
+add_imm64 9 20 1191936 91448e89
+add_imm64 9 20 -1191936 d1448e89
+add_imm64 9 20 19088743 d288acef f2a0246f 8b0f0289
+add_imm64 9 20 -19088743 9288accf f2bfdb8f 8b0f0289
+add_imm64 9 20 4668260352 d2a2c80f f2c0002f 8b0f0289
+set_field deadbeef 4 0 42 deadbeea
+set_field deadbeef 11 0 42 deadb02a
+set_field deadbeef 11 5 42 deadb54f
+set_field deadbeef 11 10 42 deadbaef
+set_field deadbeef 18 0 42 dea8002a
+set_field deadbeef 18 5 42 dea8054f
+set_field deadbeef 18 10 42 dea8aaef
+set_field deadbeef 18 15 42 debd3eef
+set_field deadbeef 25 0 42 dc00002a
+set_field deadbeef 25 5 42 dc00054f
+set_field deadbeef 25 10 42 dc00aaef
+set_field deadbeef 25 15 42 dc153eef
+set_field deadbeef 25 20 42 deadbeef

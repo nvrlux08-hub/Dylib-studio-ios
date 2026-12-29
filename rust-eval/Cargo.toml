@@ -1,0 +1,22 @@
+[package]
+name = "lazydbt-emit-eval"
+version = "0.1.0"
+edition = "2021"
+description = "Rust evaluation prototype: ARM64 emitter mirroring LazyDBT C enc_* constructors"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "lazydbt_emit"
+path = "src/lib.rs"
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "emit-bench"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

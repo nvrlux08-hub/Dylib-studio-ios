@@ -1,0 +1,11 @@
+[binaries]
+c = ['clang', '--target=aarch64-apple-ios17.0']
+cpp = ['clang++', '--target=aarch64-apple-ios17.0']
+ar = 'llvm-ar'
+strip = 'llvm-strip'
+pkg-config = 'pkg-config'
+[host_machine]
+system = 'darwin'
+cpu_family = 'aarch64'
+cpu = 'aarch64'
+endian = 'little'
