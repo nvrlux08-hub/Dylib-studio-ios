@@ -1,129 +1,112 @@
-# Dylib Studio
+# LazyDBT — ARM64→ARM64 dynamic binary translation for iOS
 
-A native SwiftUI iOS app for creating, editing, compiling and exporting real
-iOS dynamic libraries (`.dylib`). Projects are authored on the device, compiled
-and linked on a macOS GitHub Actions runner with the Apple toolchain, and every
-returned artifact is verified on-device as a genuine arm64 Mach-O dynamic
-library before it is kept.
+LazyDBT runs ARM64 (AArch64) guest code on an ARM64 host by translating
+guest basic blocks directly to host ARM64 code, caching them, and chaining
+them so steady-state execution rarely returns to the dispatcher. Same-ISA
+translation is the point: for most guest instructions the correct host code
+is *the same instruction* with registers renamed — identical semantics
+including corner cases (divide-by-zero, FP rounding/NaN, atomics) — so the
+translator's job is register allocation, memory addressing, control flow,
+and precise exceptions, not reimplementing semantics through a
+cross-architecture IR.
 
-## What it is
+It ships two iOS apps built on the same core:
 
-- **A dylib IDE for iOS** — projects, a native code editor, a build pipeline,
-  an artifact manager. Not a terminal, not a Linux environment. There is no
-  user-facing shell anywhere in the app.
-- **Real builds** — Apple Clang and the iOS SDK run on a macOS runner; the app
-  shows live stages, compiler output and diagnostics taken from the actual run.
-  Nothing is simulated, and nothing is ever labelled a dylib that is not a
-  verified Mach-O `MH_DYLIB` for arm64.
+- **DBTBench** — on-device benchmark harness (native vs translated vs
+  interpreter, interleaved reps, checksums on every run).
+- **LazyVM** — a system-mode virtual machine: Alpine Linux booting to a
+  shell on an iPhone, with a persistent virtio-blk disk.
 
-## How a build works
+## Measured results (iPhone 13 Pro Max, iOS 27.2.1)
 
-1. **Validate project** — names, sources, output name, deployment target.
-2. **Check source files** — every file present, UTF-8, non-empty sources.
-3. **Resolve dependencies** — frameworks and flags (shell-safe characters only).
-4. **Prepare build configuration** — `dylibstudio/manifest.json`, the generated
-   `dylibstudio/build.sh` (and a Makefile or CMakeLists.txt for those modes).
-5. **Upload** — the payload is committed to a `dylibstudio/<build id>` branch
-   through the GitHub Git Data API and a `workflow_dispatch` run is triggered.
-   The workflow file is provisioned by the app; nobody edits YAML.
-6. **Compile with Apple Clang + iOS SDK** and **link a genuine Mach-O dylib** —
-   the runner prints `dylibstudio: stage=compile` / `stage=link` markers that
-   the app reads back from the job log as real progress.
-7. **Inspect** — `file`, `otool -hv`, `otool -L`, `codesign -dv` become the
-   build report.
-8. **Download** — the artifact zip from the Actions API is unpacked with the
-   built-in ZIP/DEFLATE reader.
-9. **Verify Mach-O** — the on-device parser checks magic, `MH_DYLIB`, arm64,
-   install name, minimum OS and dependent libraries.
-10. **Save** — dylib, report and log land in the Artifact Manager with export,
-    share, compare and delete.
+Every number below is from a recorded on-device run in `bench/`; ratios are
+translated/native from medians of 5 interleaved reps, checksums verified.
+
+| Metric | Result |
+|---|---|
+| Geometric mean overhead, original 8 benchmarks (frozen baseline, build 18) | **1.1182×** |
+| Geometric mean overhead, 6 realistic workloads (JSON, SHA-256, LZ4, regex, graph BFS, matvec) | **1.5519×** |
+| First measured geometric mean (build 4) | 2.5567× |
+| LazyVM v0.1: Alpine Linux 6.6.134 boot to shell on-device | **10–15 s** |
+| LazyVM v0.2: 2 vCPU + persistent disk boot to ready | 74 s (phase-logged; module load + SMP broadcast cost, addressed in v0.3) |
+
+Honesty notes, because they matter:
+
+- The headline geomean includes NEON loop idioms (memcpy/matmul) that
+  vectorize scalar guest code; scalar-only overhead is higher and is
+  reported separately in `bench/BASELINES.md`.
+- No same-device QEMU comparison exists yet, so no faster-than-QEMU claim
+  is made. That comparison is a planned milestone (`qemu-compare/`).
+- Regressions are documented, not hidden: see
+  `docs/coremark-regression-build16.md` for a build that removed host
+  instructions and still got 41% slower on one benchmark.
+
+## What it does
+
+**User mode (EL0)**
+
+- Direct block translation, 16 pinned guest registers, host NZCV = guest
+  NZCV, flat-window memory fast path with precise traps (exact guest PC
+  and fault address; unimplemented encodings trap cleanly).
+- Direct chaining, inline indirect-branch cache, bimorphic PIC for
+  `ret`/`blr`, self-modifying-code invalidation.
+- Optimizer: register allocation, NZCV elision, constant propagation,
+  load/store combining, proof cache, tier-2 adaptive re-optimization with
+  loop register remapping and entry-guard memory proofs, NEON loop idioms
+  (fill/copy/matmul/crc32) with exact-semantics guards and scalar tails,
+  FP register pinning (guest v0–v7 in host v0–v7).
+- ~89% of ARMv8 EL0 instruction families implemented (~98% excluding
+  SVE/SME/MTE/PAuth/BTI/MOPS), validated against a reference-interpreter
+  oracle with differential fuzzing.
+
+**System mode (EL1)** — `sys/`
+
+- Stage-1 MMU (4K granule) + software TLB, exceptions/ESR/FAR, sysregs,
+  TLBI/AT/DC-ZVA, CPACR FP trap, PSCI 1.1 over HVC.
+- Machine model: GICv2, PL011 UART, generic timer, virtio-mmio/blk,
+  own device tree, 2-vCPU SMP.
+- Boots Alpine Linux to init/shell; Arch Linux ARM work in progress
+  (`sys/arch/`).
+
+**iOS integration** — `ios/`
+
+- Built-in JIT via a vendored StikJIT helper appex (pairing file +
+  LocalDevVPN, SideStore route), dual-map RW/RX code cache
+  (`brk`-prepared), 64 MiB code-cache claim proven on-device.
+- DBTBench and LazyVM SwiftUI apps with serial console, stats overlay,
+  and boot-to-ready timing.
 
 ## Repository layout
 
-```
-DylibStudio.xcodeproj/    Xcode project (one app target + local package)
-DylibStudio/              SwiftUI application
-  App/                    entry point, app model, theme (Liquid Glass)
-  EnvironmentSetup/       first-launch wizard and its runner
-  Dashboard/              home dashboard
-  Projects/               project management
-  Editor/                 native code editor (UITextView + gutter)
-  BuildSystem/            build coordinator and progress UI
-  BuildConfiguration/     build configuration UI
-  GitHubIntegration/      Keychain token store, connect, build history
-  ArtifactManager/        artifact store and manager UI
-  Settings/               settings
-DylibStudioCore/          pure Swift package: everything that is not UI
-  Project/                project model, templates, import/export
-  Build/                  manifest, build script, pipeline state machine
-  GitHub/                 workflow template, API client, models
-  MachO/                  Mach-O parser and verifier
-  Zip/                    ZIP reader + DEFLATE decoder
-  Setup/                  resumable wizard state
-  Tests/                  44 tests incl. the whole pipeline end to end
-scripts/test-pipeline.sh  macOS test driver (core tests + app build + live e2e)
-```
+| Path | Contents |
+|---|---|
+| `src/` | DBT core (C, embeddable, no dependencies) + interpreter oracle |
+| `sys/` | System-mode machine, bare-metal kernels, Arch/Alpine boot work |
+| `ios/` | DBTBench + LazyVM apps, JIT helper, packaging tools |
+| `bench/` | Benchmarks, methodology, verbatim device results, baselines |
+| `tests/` | Harness guests, differential/fuzz tests, app-sequence regression |
+| `docs/` | Design and regression analyses |
+| `rust-eval/` | Rust emitter evaluation (bit-exact, throughput parity) |
+| `qemu-compare/` | Planned same-device QEMU comparison (not yet run) |
 
-## Building
+Large binaries are intentionally not in this repo: IPAs, guest disk
+images, Alpine/Arch root filesystems, the Xcode SDK bundle, and the
+vendored StikJIT xcframework are excluded. Fetch scripts and build notes
+in `sys/` and `ios/INTEGRATION.md` describe how to obtain them.
 
-Requirements: Xcode 26.2 or newer (the project targets iOS 26 and uses the
-Liquid Glass SwiftUI APIs), an Apple ID with a development team for device
-runs.
+## Correctness discipline
 
-```sh
-open DylibStudio.xcodeproj
-```
+- Reference interpreter as oracle; full guest-state differential tests.
+- App-sequence regression test replicating the on-device harness order —
+  a failed checksum anywhere fails the gate.
+- Every optimization A/B measured on-device before it is kept; a baseline
+  freezes only when it beats the previous frozen baseline with no
+  unexplained regression. Cool, unplugged phone for measurement runs.
 
-or headless:
+## License
 
-```sh
-xcodebuild -project DylibStudio.xcodeproj -scheme DylibStudio \
-    -destination 'generic/platform=iOS' build
-```
-
-For a hosted build, connect this repository to Codemagic and start the
-`ios-unsigned-ipa` workflow in `codemagic.yaml`. It runs on a hosted Mac and
-publishes `DylibStudio-unsigned.ipa` as a build artifact. The IPA is unsigned;
-installing it on a device requires signing with an Apple development
-certificate and provisioning profile.
-
-## Testing
-
-The core package (models, pipeline, GitHub client, Mach-O parser, ZIP reader)
-is plain Swift and runs anywhere:
-
-```sh
-cd DylibStudioCore && swift test
-```
-
-That suite includes `BuildPipelineEndToEndTests.testTheWholePipeline`, which
-drives a project from creation through payload commit, dispatch, remote
-compile/link markers, artifact retrieval and Mach-O verification against a
-scripted GitHub that serves a real deflated artifact zip.
-
-On a Mac, `scripts/test-pipeline.sh` runs the core tests and builds the app;
-with `DYLIBSTUDIO_E2E=1` and a token it also runs a live build against a real
-repository (see the script header).
-
-## Setup and the GitHub backend
-
-The first-launch wizard (resumable, recoverable, re-runnable from Settings)
-prepares the local workspace and self-checks the Mach-O verifier, connects a
-GitHub token (stored only in the Keychain), creates a private
-`dylibstudio-builds` repository and writes the workflow file through the API,
-then proves the toolchain with a probe build and a full test dylib build. The
-user never installs dependencies and never touches YAML.
-
-The workflow runs on a GitHub-hosted macOS runner (`macos-15` by default),
-checks out the build branch and executes the generated `dylibstudio/build.sh`,
-which selects the SDK with `xcrun`, compiles each source to an object file,
-links with `-dynamiclib`, and produces `metadata.json` with the toolchain and
-binary facts. Builds can be cancelled; the run history lives in GitHub Actions
-and in the app.
-
-## Design
-
-SwiftUI with iOS 26 conventions: native toolbars and sheets (system Liquid
-Glass), `GlassEffectContainer` + `.glassEffect(.regular.interactive())` on the
-control layer, materials in the content layer, SF Mono for code, dark/light/
-system appearance.
+LazyDBT's own code is MIT-licensed (see `LICENSE`). Third-party components
+keep their own licenses: StikJIT (MPL-2.0), Husk (GPL-2.0-or-later),
+idevice (MIT), and the rppairing crates — full texts in
+`ios/Resources/legal/`. Alpine Linux and Arch Linux ARM guest images are
+not redistributed here.
