@@ -1,0 +1,5 @@
+real core: ../src/dbt_decode.c
+../src/dbt_emit.c
+../src/dbt_runtime.c
+../src/dbt_sys.c
+../src/dbt_trampoline.S + ../src/dbt_interp.c

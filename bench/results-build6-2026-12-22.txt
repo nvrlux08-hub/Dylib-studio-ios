@@ -1,0 +1,78 @@
+LazyDBT benchmark results
+core: real DBT core linked
+JIT: JIT enabled (brk-prepared dual-map rx=0x112800000 rw=0x113800000)
+device: iPhone, iOS 27.2.1
+timing: mach_absolute_time; dbt cold = fresh ctx incl translation, dbt warm = cached blocks execution only, dbt = 2nd fresh-ctx run (build-4 comparable)
+
+fib_iter (100M iterations)
+  native: 56.99 ms checksum OK (31c0f1e2450bd120)
+  dbt cold: 52.16 ms checksum OK (31c0f1e2450bd120)  translation: 0.626 ms
+  dbt warm: 49.74 ms checksum OK (31c0f1e2450bd120)  dbt_warm/native=0.87x
+  dbt:    49.33 ms checksum OK (31c0f1e2450bd120)  dbt/native=0.87x
+  interp: 13255.25 ms checksum OK (31c0f1e2450bd120)  interp/dbt=268.73x
+  dbt stats: blocks=6 dispatcher=6 chain_patches=4 indirect_misses=1 host/guest_insns=6.107
+  profile: helper_calls=1 spills=8 spill_loads=4 spill_stores=4 dispatcher_exits=6 memory_checks=6 bounds_checks=3 smc_checks=3 mem_proven=0 mem_slow=0 retranslations=1 flushes=0
+fib_rec (fib(30) x 24)
+  native: 59.86 ms checksum OK (ce25e4f455faa66f)
+  dbt cold: 133.87 ms checksum OK (ce25e4f455faa66f)  translation: 0.031 ms
+  dbt warm: 140.22 ms checksum OK (ce25e4f455faa66f)  dbt_warm/native=2.34x
+  dbt:    146.21 ms checksum OK (ce25e4f455faa66f)  dbt/native=2.44x
+  interp: 8740.76 ms checksum OK (ce25e4f455faa66f)  interp/dbt=59.78x
+  dbt stats: blocks=15 dispatcher=17 chain_patches=13 indirect_misses=3 host/guest_insns=13.889
+  profile: helper_calls=3 spills=56 spill_loads=26 spill_stores=30 dispatcher_exits=17 memory_checks=30 bounds_checks=20 smc_checks=10 mem_proven=1 mem_slow=0 retranslations=3 flushes=0
+sieve (N=4,000,000 x 6)
+  native: 41.87 ms checksum OK (0f00b8da590d5c63)
+  dbt cold: 92.70 ms checksum OK (0f00b8da590d5c63)  translation: 0.028 ms
+  dbt warm: 93.20 ms checksum OK (0f00b8da590d5c63)  dbt_warm/native=2.23x
+  dbt:    93.25 ms checksum OK (0f00b8da590d5c63)  dbt/native=2.23x
+  interp: 6740.08 ms checksum OK (0f00b8da590d5c63)  interp/dbt=72.28x
+  dbt stats: blocks=20 dispatcher=21 chain_patches=19 indirect_misses=1 host/guest_insns=11.318
+  profile: helper_calls=1 spills=43 spill_loads=20 spill_stores=23 dispatcher_exits=21 memory_checks=19 bounds_checks=10 smc_checks=9 mem_proven=0 mem_slow=0 retranslations=5 flushes=0
+memcpy (4 MiB x (100 copy + 100 fill))
+  native: 17.99 ms checksum OK (26a529eb66a964db)
+  dbt cold: 49.94 ms checksum OK (26a529eb66a964db)  translation: 0.035 ms
+  dbt warm: 50.76 ms checksum OK (26a529eb66a964db)  dbt_warm/native=2.82x
+  dbt:    51.15 ms checksum OK (26a529eb66a964db)  dbt/native=2.84x
+  interp: 4580.45 ms checksum OK (26a529eb66a964db)  interp/dbt=89.55x
+  dbt stats: blocks=19 dispatcher=19 chain_patches=17 indirect_misses=1 host/guest_insns=8.560
+  profile: helper_calls=1 spills=140 spill_loads=80 spill_stores=60 dispatcher_exits=19 memory_checks=39 bounds_checks=25 smc_checks=14 mem_proven=32 mem_slow=0 retranslations=5 flushes=0
+matmul (192x192 x 8)
+  native: 24.67 ms checksum OK (ea6c210b035ef620)
+  dbt cold: 86.86 ms checksum OK (ea6c210b035ef620)  translation: 0.042 ms
+  dbt warm: 88.31 ms checksum OK (ea6c210b035ef620)  dbt_warm/native=3.58x
+  dbt:    88.33 ms checksum OK (ea6c210b035ef620)  dbt/native=3.58x
+  interp: 6686.58 ms checksum OK (ea6c210b035ef620)  interp/dbt=75.70x
+  dbt stats: blocks=28 dispatcher=28 chain_patches=26 indirect_misses=1 host/guest_insns=11.768
+  profile: helper_calls=1 spills=85 spill_loads=44 spill_stores=41 dispatcher_exits=28 memory_checks=62 bounds_checks=39 smc_checks=23 mem_proven=8 mem_slow=0 retranslations=8 flushes=0
+vm (2M iters x ~33 ops)
+  native: 100.36 ms checksum OK (e985d8087246fabd)
+  dbt cold: 250.55 ms checksum OK (e985d8087246fabd)  translation: 0.053 ms
+  dbt warm: 258.89 ms checksum OK (e985d8087246fabd)  dbt_warm/native=2.58x
+  dbt:    253.89 ms checksum OK (e985d8087246fabd)  dbt/native=2.53x
+  interp: 17114.56 ms checksum OK (e985d8087246fabd)  interp/dbt=67.41x
+  dbt stats: blocks=30 dispatcher=41 chain_patches=27 indirect_misses=12 host/guest_insns=9.633
+  profile: helper_calls=13 spills=172 spill_loads=90 spill_stores=82 dispatcher_exits=41 memory_checks=75 bounds_checks=50 smc_checks=25 mem_proven=21 mem_slow=1 retranslations=4 flushes=0
+crc32 (1 MiB x 32)
+  native: 85.00 ms checksum OK (e20dcec58db3a3dc)
+  dbt cold: 177.95 ms checksum OK (e20dcec58db3a3dc)  translation: 0.034 ms
+  dbt warm: 177.90 ms checksum OK (e20dcec58db3a3dc)  dbt_warm/native=2.09x
+  dbt:    177.62 ms checksum OK (e20dcec58db3a3dc)  dbt/native=2.09x
+  interp: 5179.67 ms checksum OK (e20dcec58db3a3dc)  interp/dbt=29.16x
+  dbt stats: blocks=16 dispatcher=16 chain_patches=14 indirect_misses=1 host/guest_insns=6.612
+  profile: helper_calls=1 spills=109 spill_loads=54 spill_stores=55 dispatcher_exits=16 memory_checks=36 bounds_checks=23 smc_checks=13 mem_proven=7 mem_slow=0 retranslations=4 flushes=0
+qsort (200k keys x 6)
+  native: 73.44 ms checksum OK (6600a4daa82fe688)
+  dbt cold: 99.63 ms checksum OK (6600a4daa82fe688)  translation: 0.071 ms
+  dbt warm: 97.29 ms checksum OK (6600a4daa82fe688)  dbt_warm/native=1.32x
+  dbt:    97.80 ms checksum OK (6600a4daa82fe688)  dbt/native=1.33x
+  interp: 3269.31 ms checksum OK (6600a4daa82fe688)  interp/dbt=33.43x
+  dbt stats: blocks=55 dispatcher=68 chain_patches=63 indirect_misses=4 host/guest_insns=12.808
+  profile: helper_calls=4 spills=257 spill_loads=163 spill_stores=94 dispatcher_exits=68 memory_checks=107 bounds_checks=74 smc_checks=33 mem_proven=1 mem_slow=0 retranslations=12 flushes=0
+coremark (512-node list + 24x24 matmul + 8KiB text x 600)
+  native: 112.48 ms checksum OK (d729d731d9d271cd)
+  dbt cold: 211.33 ms checksum OK (d729d731d9d271cd)  translation: 0.096 ms
+  dbt warm: 210.23 ms checksum OK (d729d731d9d271cd)  dbt_warm/native=1.87x
+  dbt:    210.63 ms checksum OK (d729d731d9d271cd)  dbt/native=1.87x
+  interp: 7256.08 ms checksum OK (d729d731d9d271cd)  interp/dbt=34.45x
+  dbt stats: blocks=50 dispatcher=54 chain_patches=52 indirect_misses=1 host/guest_insns=10.867
+  profile: helper_calls=1 spills=978 spill_loads=553 spill_stores=425 dispatcher_exits=54 memory_checks=235 bounds_checks=205 smc_checks=30 mem_proven=27 mem_slow=0 retranslations=11 flushes=0

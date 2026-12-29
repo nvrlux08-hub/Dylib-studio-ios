@@ -1,0 +1,54 @@
+LazyDBT benchmark results
+core: real DBT core linked
+JIT: JIT enabled (brk-prepared dual-map rx=0x116400000 rw=0x117400000)
+device: iPhone, iOS 27.2.1
+timing: mach_absolute_time; DBT = 2nd run, translation included in both runs (fresh ctx each)
+
+fib_iter (100M iterations)
+  native: 58.86 ms checksum OK (31c0f1e2450bd120)
+  dbt warmup: 97.91 ms checksum OK (31c0f1e2450bd120)
+  dbt:    95.31 ms checksum OK (31c0f1e2450bd120)  dbt/native=1.62x
+  interp: 12989.91 ms checksum OK (31c0f1e2450bd120)  interp/dbt=136.29x
+  dbt stats: blocks=5 dispatcher=6 chain_patches=4 chain_hits=0 indirect_misses=1 host/guest_insns=6.071
+fib_rec (fib(30) x 24)
+  native: 59.03 ms checksum OK (ce25e4f455faa66f)
+  dbt warmup: 151.34 ms checksum OK (ce25e4f455faa66f)
+  dbt:    152.97 ms checksum OK (ce25e4f455faa66f)  dbt/native=2.59x
+  interp: 8374.74 ms checksum OK (ce25e4f455faa66f)  interp/dbt=54.75x
+  dbt stats: blocks=12 dispatcher=16 chain_patches=12 chain_hits=0 indirect_misses=3 host/guest_insns=13.917
+sieve (N=4,000,000 x 6)
+  native: 40.97 ms checksum OK (0f00b8da590d5c63)
+  dbt warmup: 138.38 ms checksum OK (0f00b8da590d5c63)
+  dbt:    138.01 ms checksum OK (0f00b8da590d5c63)  dbt/native=3.37x
+  interp: 6474.94 ms checksum OK (0f00b8da590d5c63)  interp/dbt=46.92x
+  dbt stats: blocks=15 dispatcher=21 chain_patches=19 chain_hits=0 indirect_misses=1 host/guest_insns=11.341
+memcpy (4 MiB x (100 copy + 100 fill))
+  native: 17.51 ms checksum OK (26a529eb66a964db)
+  dbt warmup: 77.98 ms checksum OK (26a529eb66a964db)
+  dbt:    78.88 ms checksum OK (26a529eb66a964db)  dbt/native=4.51x
+  interp: 4401.44 ms checksum OK (26a529eb66a964db)  interp/dbt=55.80x
+  dbt stats: blocks=14 dispatcher=19 chain_patches=17 chain_hits=0 indirect_misses=1 host/guest_insns=11.631
+matmul (192x192 x 8)
+  native: 23.10 ms checksum OK (ea6c210b035ef620)
+  dbt warmup: 102.71 ms checksum OK (ea6c210b035ef620)
+  dbt:    102.35 ms checksum OK (ea6c210b035ef620)  dbt/native=4.43x
+  interp: 6560.11 ms checksum OK (ea6c210b035ef620)  interp/dbt=64.09x
+  dbt stats: blocks=20 dispatcher=28 chain_patches=26 chain_hits=0 indirect_misses=1 host/guest_insns=12.317
+vm (2M iters x ~33 ops)
+  native: 95.66 ms checksum OK (e985d8087246fabd)
+  dbt warmup: 286.79 ms checksum OK (e985d8087246fabd)
+  dbt:    292.53 ms checksum OK (e985d8087246fabd)  dbt/native=3.06x
+  interp: 16640.41 ms checksum OK (e985d8087246fabd)  interp/dbt=56.88x
+  dbt stats: blocks=25 dispatcher=39 chain_patches=26 chain_hits=0 indirect_misses=12 host/guest_insns=12.173
+crc32 (1 MiB x 32)
+  native: 84.36 ms checksum OK (e20dcec58db3a3dc)
+  dbt warmup: 128.37 ms checksum OK (e20dcec58db3a3dc)
+  dbt:    129.37 ms checksum OK (e20dcec58db3a3dc)  dbt/native=1.53x
+  interp: 4937.73 ms checksum OK (e20dcec58db3a3dc)  interp/dbt=38.17x
+  dbt stats: blocks=12 dispatcher=16 chain_patches=14 chain_hits=0 indirect_misses=1 host/guest_insns=7.429
+qsort (200k keys x 6)
+  native: 73.29 ms checksum OK (6600a4daa82fe688)
+  dbt warmup: 105.32 ms checksum OK (6600a4daa82fe688)
+  dbt:    101.14 ms checksum OK (6600a4daa82fe688)  dbt/native=1.38x
+  interp: 3067.87 ms checksum OK (6600a4daa82fe688)  interp/dbt=30.33x
+  dbt stats: blocks=43 dispatcher=66 chain_patches=61 chain_hits=0 indirect_misses=4 host/guest_insns=12.774

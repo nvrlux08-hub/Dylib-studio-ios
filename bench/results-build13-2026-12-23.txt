@@ -1,0 +1,268 @@
+LazyDBT benchmark results
+core: real DBT core linked
+JIT: JIT enabled (brk-prepared dual-map rx=0x116400000 rw=0x117400000)
+device: iPhone, iOS 27.2.1
+runs: n=5 order=interleaved seed=42
+timing: mach_absolute_time; dbt cold = fresh ctx incl translation, dbt warm = cached blocks execution only, dbt = 2nd fresh-ctx run (build-4 comparable); interp n=1; ratios use medians
+
+fib_iter (100M iterations)
+  native[1]: 56.70 ms checksum OK (31c0f1e2450bd120)
+  native[2]: 57.32 ms checksum OK (31c0f1e2450bd120)
+  native[3]: 56.49 ms checksum OK (31c0f1e2450bd120)
+  native[4]: 56.73 ms checksum OK (31c0f1e2450bd120)
+  native[5]: 56.91 ms checksum OK (31c0f1e2450bd120)
+  native summary: n=5 median=56.73 min=56.49 variance=0.0777
+  dbt cold[1]: 58.11 ms checksum OK (31c0f1e2450bd120)  translation: 0.562 ms
+  dbt warm[1]: 56.08 ms checksum OK (31c0f1e2450bd120)
+  dbt[1]: 55.62 ms checksum OK (31c0f1e2450bd120)
+  dbt cold[2]: 55.90 ms checksum OK (31c0f1e2450bd120)  translation: 0.021 ms
+  dbt warm[2]: 56.42 ms checksum OK (31c0f1e2450bd120)
+  dbt[2]: 55.63 ms checksum OK (31c0f1e2450bd120)
+  dbt cold[3]: 55.88 ms checksum OK (31c0f1e2450bd120)  translation: 0.014 ms
+  dbt warm[3]: 55.34 ms checksum OK (31c0f1e2450bd120)
+  dbt[3]: 55.85 ms checksum OK (31c0f1e2450bd120)
+  dbt cold[4]: 55.95 ms checksum OK (31c0f1e2450bd120)  translation: 0.016 ms
+  dbt warm[4]: 55.83 ms checksum OK (31c0f1e2450bd120)
+  dbt[4]: 55.96 ms checksum OK (31c0f1e2450bd120)
+  dbt cold[5]: 55.93 ms checksum OK (31c0f1e2450bd120)  translation: 0.013 ms
+  dbt warm[5]: 55.44 ms checksum OK (31c0f1e2450bd120)
+  dbt[5]: 56.41 ms checksum OK (31c0f1e2450bd120)
+  dbt summary: n=5 median=55.85 min=55.62 variance=0.0823
+  dbt cold summary: n=5 median=55.93 min=55.88 variance=0.7749
+  dbt warm summary: n=5 median=55.83 min=55.34 variance=0.1612
+  dbt/native=0.98x (medians)
+  interp: 12912.32 ms checksum OK (31c0f1e2450bd120)
+  dbt stats: blocks=5 dispatcher=5 chain_patches=3 indirect_misses=1 host/guest_insns=4.961
+  profile: helper_calls=1 spills=0 spill_loads=0 spill_stores=0 dispatcher_exits=5 memory_checks=6 bounds_checks=3 smc_checks=3 mem_proven=0 mem_slow=0 retranslations=1 flushes=0 invalidations=1 host_insns_generated=488 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=0 leaf_blocks=0
+fib_rec (fib(30) x 24)
+  native[1]: 58.39 ms checksum OK (ce25e4f455faa66f)
+  native[2]: 59.09 ms checksum OK (ce25e4f455faa66f)
+  native[3]: 58.72 ms checksum OK (ce25e4f455faa66f)
+  native[4]: 58.43 ms checksum OK (ce25e4f455faa66f)
+  native[5]: 58.58 ms checksum OK (ce25e4f455faa66f)
+  native summary: n=5 median=58.58 min=58.39 variance=0.0644
+  dbt cold[1]: 105.38 ms checksum OK (ce25e4f455faa66f)  translation: 0.031 ms
+  dbt warm[1]: 102.14 ms checksum OK (ce25e4f455faa66f)
+  dbt[1]: 103.03 ms checksum OK (ce25e4f455faa66f)
+  dbt cold[2]: 102.51 ms checksum OK (ce25e4f455faa66f)  translation: 0.022 ms
+  dbt warm[2]: 104.23 ms checksum OK (ce25e4f455faa66f)
+  dbt[2]: 104.03 ms checksum OK (ce25e4f455faa66f)
+  dbt cold[3]: 103.30 ms checksum OK (ce25e4f455faa66f)  translation: 0.019 ms
+  dbt warm[3]: 103.44 ms checksum OK (ce25e4f455faa66f)
+  dbt[3]: 106.22 ms checksum OK (ce25e4f455faa66f)
+  dbt cold[4]: 108.39 ms checksum OK (ce25e4f455faa66f)  translation: 0.028 ms
+  dbt warm[4]: 110.25 ms checksum OK (ce25e4f455faa66f)
+  dbt[4]: 109.78 ms checksum OK (ce25e4f455faa66f)
+  dbt cold[5]: 102.10 ms checksum OK (ce25e4f455faa66f)  translation: 0.020 ms
+  dbt warm[5]: 102.45 ms checksum OK (ce25e4f455faa66f)
+  dbt[5]: 102.69 ms checksum OK (ce25e4f455faa66f)
+  dbt summary: n=5 median=104.03 min=102.69 variance=6.8717
+  dbt cold summary: n=5 median=103.30 min=102.10 variance=5.3902
+  dbt warm summary: n=5 median=103.44 min=102.14 variance=8.8047
+  dbt/native=1.78x (medians)
+  interp: 8390.15 ms checksum OK (ce25e4f455faa66f)
+  dbt stats: blocks=13 dispatcher=15 chain_patches=10 indirect_misses=4 host/guest_insns=13.890
+  profile: helper_calls=4 spills=33 spill_loads=15 spill_stores=18 dispatcher_exits=15 memory_checks=27 bounds_checks=18 smc_checks=9 mem_proven=1 mem_slow=0 retranslations=3 flushes=0 invalidations=3 host_insns_generated=1182 pic_installs=4 pic_demotions=0 pic_misses=4 idiom_blocks=0 leaf_blocks=1
+sieve (N=4,000,000 x 6)
+  native[1]: 41.55 ms checksum OK (0f00b8da590d5c63)
+  native[2]: 41.87 ms checksum OK (0f00b8da590d5c63)
+  native[3]: 43.67 ms checksum OK (0f00b8da590d5c63)
+  native[4]: 41.42 ms checksum OK (0f00b8da590d5c63)
+  native[5]: 41.56 ms checksum OK (0f00b8da590d5c63)
+  native summary: n=5 median=41.56 min=41.42 variance=0.7071
+  dbt cold[1]: 69.24 ms checksum OK (0f00b8da590d5c63)  translation: 0.041 ms
+  dbt warm[1]: 69.02 ms checksum OK (0f00b8da590d5c63)
+  dbt[1]: 68.14 ms checksum OK (0f00b8da590d5c63)
+  dbt cold[2]: 69.13 ms checksum OK (0f00b8da590d5c63)  translation: 0.028 ms
+  dbt warm[2]: 67.58 ms checksum OK (0f00b8da590d5c63)
+  dbt[2]: 68.63 ms checksum OK (0f00b8da590d5c63)
+  dbt cold[3]: 68.44 ms checksum OK (0f00b8da590d5c63)  translation: 0.039 ms
+  dbt warm[3]: 68.69 ms checksum OK (0f00b8da590d5c63)
+  dbt[3]: 67.47 ms checksum OK (0f00b8da590d5c63)
+  dbt cold[4]: 67.60 ms checksum OK (0f00b8da590d5c63)  translation: 0.026 ms
+  dbt warm[4]: 67.16 ms checksum OK (0f00b8da590d5c63)
+  dbt[4]: 68.66 ms checksum OK (0f00b8da590d5c63)
+  dbt cold[5]: 67.76 ms checksum OK (0f00b8da590d5c63)  translation: 0.036 ms
+  dbt warm[5]: 68.39 ms checksum OK (0f00b8da590d5c63)
+  dbt[5]: 69.29 ms checksum OK (0f00b8da590d5c63)
+  dbt summary: n=5 median=68.63 min=67.47 variance=0.3685
+  dbt cold summary: n=5 median=68.44 min=67.60 variance=0.4566
+  dbt warm summary: n=5 median=68.39 min=67.16 variance=0.4787
+  dbt/native=1.65x (medians)
+  interp: 6569.29 ms checksum OK (0f00b8da590d5c63)
+  dbt stats: blocks=17 dispatcher=17 chain_patches=15 indirect_misses=1 host/guest_insns=10.617
+  profile: helper_calls=1 spills=34 spill_loads=15 spill_stores=19 dispatcher_exits=17 memory_checks=29 bounds_checks=16 smc_checks=13 mem_proven=0 mem_slow=0 retranslations=5 flushes=0 invalidations=5 host_insns_generated=1900 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=1 leaf_blocks=0
+memcpy (4 MiB x (100 copy + 100 fill))
+  native[1]: 18.24 ms checksum OK (26a529eb66a964db)
+  native[2]: 19.04 ms checksum OK (26a529eb66a964db)
+  native[3]: 19.12 ms checksum OK (26a529eb66a964db)
+  native[4]: 18.71 ms checksum OK (26a529eb66a964db)
+  native[5]: 18.85 ms checksum OK (26a529eb66a964db)
+  native summary: n=5 median=18.85 min=18.24 variance=0.0959
+  dbt cold[1]: 15.08 ms checksum OK (26a529eb66a964db)  translation: 0.076 ms
+  dbt warm[1]: 14.29 ms checksum OK (26a529eb66a964db)
+  dbt[1]: 15.27 ms checksum OK (26a529eb66a964db)
+  dbt cold[2]: 15.82 ms checksum OK (26a529eb66a964db)  translation: 0.063 ms
+  dbt warm[2]: 15.31 ms checksum OK (26a529eb66a964db)
+  dbt[2]: 15.44 ms checksum OK (26a529eb66a964db)
+  dbt cold[3]: 15.73 ms checksum OK (26a529eb66a964db)  translation: 0.063 ms
+  dbt warm[3]: 15.31 ms checksum OK (26a529eb66a964db)
+  dbt[3]: 15.33 ms checksum OK (26a529eb66a964db)
+  dbt cold[4]: 15.68 ms checksum OK (26a529eb66a964db)  translation: 0.062 ms
+  dbt warm[4]: 15.22 ms checksum OK (26a529eb66a964db)
+  dbt[4]: 15.27 ms checksum OK (26a529eb66a964db)
+  dbt cold[5]: 15.56 ms checksum OK (26a529eb66a964db)  translation: 0.048 ms
+  dbt warm[5]: 15.25 ms checksum OK (26a529eb66a964db)
+  dbt[5]: 15.27 ms checksum OK (26a529eb66a964db)
+  dbt summary: n=5 median=15.27 min=15.27 variance=0.0040
+  dbt cold summary: n=5 median=15.68 min=15.08 variance=0.0676
+  dbt warm summary: n=5 median=15.25 min=14.29 variance=0.1562
+  dbt/native=0.81x (medians)
+  interp: 4495.38 ms checksum OK (26a529eb66a964db)
+  dbt stats: blocks=16 dispatcher=14 chain_patches=12 indirect_misses=1 host/guest_insns=7.173
+  profile: helper_calls=1 spills=161 spill_loads=66 spill_stores=95 dispatcher_exits=14 memory_checks=82 bounds_checks=60 smc_checks=22 mem_proven=48 mem_slow=0 retranslations=5 flushes=0 invalidations=5 host_insns_generated=4122 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=2 leaf_blocks=0
+matmul (192x192 x 8)
+  native[1]: 23.27 ms checksum OK (ea6c210b035ef620)
+  native[2]: 23.92 ms checksum OK (ea6c210b035ef620)
+  native[3]: 23.79 ms checksum OK (ea6c210b035ef620)
+  native[4]: 24.01 ms checksum OK (ea6c210b035ef620)
+  native[5]: 24.16 ms checksum OK (ea6c210b035ef620)
+  native summary: n=5 median=23.92 min=23.27 variance=0.0937
+  dbt cold[1]: 8.67 ms checksum OK (ea6c210b035ef620)  translation: 0.074 ms
+  dbt warm[1]: 8.67 ms checksum OK (ea6c210b035ef620)
+  dbt[1]: 8.96 ms checksum OK (ea6c210b035ef620)
+  dbt cold[2]: 9.03 ms checksum OK (ea6c210b035ef620)  translation: 0.055 ms
+  dbt warm[2]: 9.03 ms checksum OK (ea6c210b035ef620)
+  dbt[2]: 9.13 ms checksum OK (ea6c210b035ef620)
+  dbt cold[3]: 9.11 ms checksum OK (ea6c210b035ef620)  translation: 0.056 ms
+  dbt warm[3]: 9.06 ms checksum OK (ea6c210b035ef620)
+  dbt[3]: 9.18 ms checksum OK (ea6c210b035ef620)
+  dbt cold[4]: 8.78 ms checksum OK (ea6c210b035ef620)  translation: 0.053 ms
+  dbt warm[4]: 8.91 ms checksum OK (ea6c210b035ef620)
+  dbt[4]: 9.29 ms checksum OK (ea6c210b035ef620)
+  dbt cold[5]: 8.74 ms checksum OK (ea6c210b035ef620)  translation: 0.052 ms
+  dbt warm[5]: 9.16 ms checksum OK (ea6c210b035ef620)
+  dbt[5]: 9.04 ms checksum OK (ea6c210b035ef620)
+  dbt summary: n=5 median=9.13 min=8.96 variance=0.0127
+  dbt cold summary: n=5 median=8.78 min=8.67 variance=0.0293
+  dbt warm summary: n=5 median=9.03 min=8.67 variance=0.0286
+  dbt/native=0.38x (medians)
+  interp: 6368.43 ms checksum OK (ea6c210b035ef620)
+  dbt stats: blocks=21 dispatcher=20 chain_patches=18 indirect_misses=1 host/guest_insns=9.176
+  profile: helper_calls=1 spills=130 spill_loads=42 spill_stores=88 dispatcher_exits=20 memory_checks=139 bounds_checks=91 smc_checks=48 mem_proven=23 mem_slow=0 retranslations=8 flushes=0 invalidations=8 host_insns_generated=6650 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=1 leaf_blocks=0
+vm (2M iters x ~33 ops)
+  native[1]: 91.46 ms checksum OK (e985d8087246fabd)
+  native[2]: 94.57 ms checksum OK (e985d8087246fabd)
+  native[3]: 94.23 ms checksum OK (e985d8087246fabd)
+  native[4]: 95.45 ms checksum OK (e985d8087246fabd)
+  native[5]: 99.32 ms checksum OK (e985d8087246fabd)
+  native summary: n=5 median=94.57 min=91.46 variance=6.4292
+  dbt cold[1]: 178.64 ms checksum OK (e985d8087246fabd)  translation: 0.072 ms
+  dbt warm[1]: 181.74 ms checksum OK (e985d8087246fabd)
+  dbt[1]: 181.06 ms checksum OK (e985d8087246fabd)
+  dbt cold[2]: 179.99 ms checksum OK (e985d8087246fabd)  translation: 0.054 ms
+  dbt warm[2]: 182.70 ms checksum OK (e985d8087246fabd)
+  dbt[2]: 179.42 ms checksum OK (e985d8087246fabd)
+  dbt cold[3]: 181.06 ms checksum OK (e985d8087246fabd)  translation: 0.047 ms
+  dbt warm[3]: 182.56 ms checksum OK (e985d8087246fabd)
+  dbt[3]: 180.94 ms checksum OK (e985d8087246fabd)
+  dbt cold[4]: 180.97 ms checksum OK (e985d8087246fabd)  translation: 0.046 ms
+  dbt warm[4]: 182.15 ms checksum OK (e985d8087246fabd)
+  dbt[4]: 184.91 ms checksum OK (e985d8087246fabd)
+  dbt cold[5]: 187.02 ms checksum OK (e985d8087246fabd)  translation: 0.065 ms
+  dbt warm[5]: 185.58 ms checksum OK (e985d8087246fabd)
+  dbt[5]: 181.15 ms checksum OK (e985d8087246fabd)
+  dbt summary: n=5 median=181.06 min=179.42 variance=3.3147
+  dbt cold summary: n=5 median=180.97 min=178.64 variance=8.2713
+  dbt warm summary: n=5 median=182.56 min=181.74 variance=1.8460
+  dbt/native=1.91x (medians)
+  interp: 16384.82 ms checksum OK (e985d8087246fabd)
+  dbt stats: blocks=26 dispatcher=35 chain_patches=21 indirect_misses=12 host/guest_insns=7.865
+  profile: helper_calls=13 spills=83 spill_loads=23 spill_stores=60 dispatcher_exits=35 memory_checks=92 bounds_checks=63 smc_checks=29 mem_proven=36 mem_slow=1 retranslations=4 flushes=0 invalidations=4 host_insns_generated=3768 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=0 leaf_blocks=0
+crc32 (1 MiB x 32)
+  native[1]: 84.31 ms checksum OK (e20dcec58db3a3dc)
+  native[2]: 85.37 ms checksum OK (e20dcec58db3a3dc)
+  native[3]: 85.20 ms checksum OK (e20dcec58db3a3dc)
+  native[4]: 84.57 ms checksum OK (e20dcec58db3a3dc)
+  native[5]: 84.56 ms checksum OK (e20dcec58db3a3dc)
+  native summary: n=5 median=84.57 min=84.31 variance=0.1657
+  dbt cold[1]: 108.29 ms checksum OK (e20dcec58db3a3dc)  translation: 0.058 ms
+  dbt warm[1]: 109.42 ms checksum OK (e20dcec58db3a3dc)
+  dbt[1]: 108.02 ms checksum OK (e20dcec58db3a3dc)
+  dbt cold[2]: 107.18 ms checksum OK (e20dcec58db3a3dc)  translation: 0.050 ms
+  dbt warm[2]: 106.78 ms checksum OK (e20dcec58db3a3dc)
+  dbt[2]: 108.05 ms checksum OK (e20dcec58db3a3dc)
+  dbt cold[3]: 107.59 ms checksum OK (e20dcec58db3a3dc)  translation: 0.056 ms
+  dbt warm[3]: 106.93 ms checksum OK (e20dcec58db3a3dc)
+  dbt[3]: 106.82 ms checksum OK (e20dcec58db3a3dc)
+  dbt cold[4]: 107.00 ms checksum OK (e20dcec58db3a3dc)  translation: 0.036 ms
+  dbt warm[4]: 107.59 ms checksum OK (e20dcec58db3a3dc)
+  dbt[4]: 106.80 ms checksum OK (e20dcec58db3a3dc)
+  dbt cold[5]: 107.39 ms checksum OK (e20dcec58db3a3dc)  translation: 0.057 ms
+  dbt warm[5]: 107.57 ms checksum OK (e20dcec58db3a3dc)
+  dbt[5]: 108.24 ms checksum OK (e20dcec58db3a3dc)
+  dbt summary: n=5 median=108.02 min=106.80 variance=0.4087
+  dbt cold summary: n=5 median=107.39 min=107.00 variance=0.1987
+  dbt warm summary: n=5 median=107.57 min=106.78 variance=0.8842
+  dbt/native=1.28x (medians)
+  interp: 4956.43 ms checksum OK (e20dcec58db3a3dc)
+  dbt stats: blocks=13 dispatcher=12 chain_patches=10 indirect_misses=1 host/guest_insns=6.649
+  profile: helper_calls=1 spills=112 spill_loads=48 spill_stores=64 dispatcher_exits=12 memory_checks=56 bounds_checks=34 smc_checks=22 mem_proven=16 mem_slow=0 retranslations=4 flushes=0 invalidations=4 host_insns_generated=2844 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=1 leaf_blocks=0
+qsort (200k keys x 6)
+  native[1]: 73.62 ms checksum OK (6600a4daa82fe688)
+  native[2]: 71.23 ms checksum OK (6600a4daa82fe688)
+  native[3]: 71.58 ms checksum OK (6600a4daa82fe688)
+  native[4]: 71.77 ms checksum OK (6600a4daa82fe688)
+  native[5]: 71.97 ms checksum OK (6600a4daa82fe688)
+  native summary: n=5 median=71.77 min=71.23 variance=0.6858
+  dbt cold[1]: 93.20 ms checksum OK (6600a4daa82fe688)  translation: 0.115 ms
+  dbt warm[1]: 90.89 ms checksum OK (6600a4daa82fe688)
+  dbt[1]: 92.26 ms checksum OK (6600a4daa82fe688)
+  dbt cold[2]: 93.84 ms checksum OK (6600a4daa82fe688)  translation: 0.107 ms
+  dbt warm[2]: 89.60 ms checksum OK (6600a4daa82fe688)
+  dbt[2]: 88.30 ms checksum OK (6600a4daa82fe688)
+  dbt cold[3]: 93.22 ms checksum OK (6600a4daa82fe688)  translation: 0.108 ms
+  dbt warm[3]: 89.69 ms checksum OK (6600a4daa82fe688)
+  dbt[3]: 87.74 ms checksum OK (6600a4daa82fe688)
+  dbt cold[4]: 93.46 ms checksum OK (6600a4daa82fe688)  translation: 0.102 ms
+  dbt warm[4]: 90.70 ms checksum OK (6600a4daa82fe688)
+  dbt[4]: 88.64 ms checksum OK (6600a4daa82fe688)
+  dbt cold[5]: 93.61 ms checksum OK (6600a4daa82fe688)  translation: 0.128 ms
+  dbt warm[5]: 89.95 ms checksum OK (6600a4daa82fe688)
+  dbt[5]: 88.55 ms checksum OK (6600a4daa82fe688)
+  dbt summary: n=5 median=88.55 min=87.74 variance=2.5946
+  dbt cold summary: n=5 median=93.46 min=93.20 variance=0.0579
+  dbt warm summary: n=5 median=89.95 min=89.60 variance=0.2785
+  dbt/native=1.23x (medians)
+  interp: 3158.67 ms checksum OK (6600a4daa82fe688)
+  dbt stats: blocks=40 dispatcher=70 chain_patches=60 indirect_misses=9 host/guest_insns=10.391
+  profile: helper_calls=9 spills=277 spill_loads=157 spill_stores=120 dispatcher_exits=70 memory_checks=184 bounds_checks=120 smc_checks=64 mem_proven=40 mem_slow=0 retranslations=12 flushes=0 invalidations=12 host_insns_generated=7984 pic_installs=3 pic_demotions=0 pic_misses=9 idiom_blocks=0 leaf_blocks=0
+coremark (512-node list + 24x24 matmul + 8KiB text x 600)
+  native[1]: 112.12 ms checksum OK (d729d731d9d271cd)
+  native[2]: 113.05 ms checksum OK (d729d731d9d271cd)
+  native[3]: 112.82 ms checksum OK (d729d731d9d271cd)
+  native[4]: 112.97 ms checksum OK (d729d731d9d271cd)
+  native[5]: 112.74 ms checksum OK (d729d731d9d271cd)
+  native summary: n=5 median=112.82 min=112.12 variance=0.1071
+  dbt cold[1]: 130.90 ms checksum OK (d729d731d9d271cd)  translation: 0.132 ms
+  dbt warm[1]: 130.27 ms checksum OK (d729d731d9d271cd)
+  dbt[1]: 129.74 ms checksum OK (d729d731d9d271cd)
+  dbt cold[2]: 130.24 ms checksum OK (d729d731d9d271cd)  translation: 0.119 ms
+  dbt warm[2]: 131.08 ms checksum OK (d729d731d9d271cd)
+  dbt[2]: 132.30 ms checksum OK (d729d731d9d271cd)
+  dbt cold[3]: 133.65 ms checksum OK (d729d731d9d271cd)  translation: 0.131 ms
+  dbt warm[3]: 130.36 ms checksum OK (d729d731d9d271cd)
+  dbt[3]: 132.64 ms checksum OK (d729d731d9d271cd)
+  dbt cold[4]: 132.12 ms checksum OK (d729d731d9d271cd)  translation: 0.129 ms
+  dbt warm[4]: 130.87 ms checksum OK (d729d731d9d271cd)
+  dbt[4]: 131.05 ms checksum OK (d729d731d9d271cd)
+  dbt cold[5]: 133.40 ms checksum OK (d729d731d9d271cd)  translation: 0.132 ms
+  dbt warm[5]: 131.41 ms checksum OK (d729d731d9d271cd)
+  dbt[5]: 131.92 ms checksum OK (d729d731d9d271cd)
+  dbt summary: n=5 median=131.92 min=129.74 variance=1.0802
+  dbt cold summary: n=5 median=132.12 min=130.24 variance=1.7953
+  dbt warm summary: n=5 median=130.87 min=130.27 variance=0.1873
+  dbt/native=1.17x (medians)
+  interp: 7038.98 ms checksum OK (d729d731d9d271cd)
+  dbt stats: blocks=39 dispatcher=42 chain_patches=40 indirect_misses=1 host/guest_insns=8.459
+  profile: helper_calls=1 spills=757 spill_loads=415 spill_stores=342 dispatcher_exits=42 memory_checks=278 bounds_checks=238 smc_checks=40 mem_proven=27 mem_slow=0 retranslations=11 flushes=0 invalidations=11 host_insns_generated=10228 pic_installs=1 pic_demotions=0 pic_misses=1 idiom_blocks=0 leaf_blocks=0
